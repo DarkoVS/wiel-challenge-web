@@ -4,6 +4,7 @@ Add a row for every decision that changes the stack, the workflow, or the scope.
 
 | # | Date | Decision | Reason | Alternatives considered |
 |---|---|---|---|---|
+| 011 | 2026-11-29 | Use dependency-free Node.js HTTPS for the DAT-01 collector; retain Python for the backend | Python is not installed locally; Node HTTPS succeeds with certificate verification while Windows Schannel clients fail | Install Python or change TLS settings (neither needed for this task) |
 | 010 | 2026-11-29 | Logo pipeline: download → image-to-SVG (`vtracer` / `potrace`) → AI polish → SVGO | We get a clean vector logo from the low-res images we have | Redraw from scratch |
 | 009 | 2026-11-29 | Postgres-backed job queue + outbox + idempotency keys; `slowapi` rate limiting; Docker Compose | No duplicate or lost orders without paid services (no Redis/queue needed on the free tier) | Celery + Redis, RQ |
 | 008 | 2026-11-29 | Product search + promo pop-up on site entry added to scope | Requested by the team | — |
