@@ -20,6 +20,11 @@ This document is the project specification: stack, execution order, requirements
 | Admin drag & drop | `@dnd-kit` | — | Reorder sections, carousel slides, products, and categories |
 | Admin live preview | `<iframe>` of the site in draft mode + `postMessage` | — | Side panel that shows content changes live, before publishing |
 | Agent readability | `/llms.txt`, `/llms-full.txt`, JSON-LD (schema.org) | — | Lets AI agents and search engines read prices, hours, and what the site is about |
+| Rate limiting | `slowapi` (FastAPI) — in-memory store; optional **Upstash Redis** (free) if there is more than one instance | — | Per-IP and per-route limits, `429` + `Retry-After` |
+| Background worker | Postgres-backed job queue (`SELECT … FOR UPDATE SKIP LOCKED`) + outbox pattern | Same Render service (free) | No extra paid services; jobs survive restarts |
+| Idempotency | `Idempotency-Key` header + unique constraint in Postgres | — | No duplicate orders on retries / double clicks |
+| Containers | **Docker** + Docker Compose | — | `postgres`, `api`, `worker`, `frontend`; Render deploys the API from its Dockerfile |
+| Logging / errors | Structured JSON logs (`structlog`), request IDs, RFC 7807 error format | — | Clear errors in the console and in the UI |
 | MCP server (nice-to-have) | Official MCP Python SDK (`FastMCP`), mounted on the FastAPI app | Render (same service) | Lets AI assistants query the menu and hours, or build orders, via MCP |
 | Backend | **Python + FastAPI** | **Render** (recommended) | REST API for products, users, sessions, and posts |
 | ORM / Migrations | SQLAlchemy 2 + Alembic | — | |
@@ -74,11 +79,14 @@ wiel-challenge-web/
 ├── backend/           # FastAPI app (Render)
 │   ├── app/
 │   │   ├── api/       # routers: products, auth, sessions, posts, orders, content, media
+│   │   ├── core/      # config, logging, errors, rate limit, idempotency
+│   │   ├── worker/    # background job worker (orders, notifications)
 │   │   ├── mcp/       # MCP server (nice-to-have)
 │   │   ├── models/    # SQLAlchemy models
 │   │   └── schemas/   # Pydantic schemas
 │   ├── alembic/
 │   └── seed/          # loads scraped data into the DB
+├── docker-compose.yml # postgres + api + worker + frontend (local dev)
 ├── scraping/          # scraping scripts + raw output
 ├── design/            # Figma links, brief, exported tokens
 └── README.md
@@ -128,6 +136,18 @@ Priority: 🔴 must-have (blocking) · 🟡 should-have · 🟢 nice-to-have
 | DAT-03 | Get the **real Google rating** (stars + total number of reviews) and a selection of reviews for the reviews carousel. | 🔴 |
 | DAT-04 | Store the scraped data as JSON and use it to seed the database. | 🔴 |
 | DAT-05 | Optimize images (WebP/AVIF, multiple sizes). | 🟡 |
+
+#### Logo pipeline (image → SVG → AI-polished logo)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| LOGO-01 | **Download the logo images** at the highest resolution available (Instagram profile picture and posts, Fudo menu header) into `design/logo/source/`, recording where each one came from. | 🔴 |
+| LOGO-02 | **Vectorize with an image-to-SVG tool** (e.g. `vtracer` for color, `potrace` for monochrome) into `design/logo/traced/`. Upscale and clean the source image first if it is low resolution. | 🔴 |
+| LOGO-03 | **Give the traced SVG to the AI to polish it**: remove noise and stray nodes, simplify paths, fix curves and symmetry, set a clean `viewBox`, use the exact brand palette (DES-01), replace traced text with real outlined type when possible. Output goes to `design/logo/final/`. | 🔴 |
+| LOGO-04 | Optimize the final SVG with **SVGO**; check that it renders correctly and stays sharp at 16 px and at 512 px. | 🔴 |
+| LOGO-05 | Variants for the site: full logo, icon/mark, **monochrome**, light and dark backgrounds, horizontal header version, and the source for the favicon (GEN-11) and social posts (SOC). | 🔴 |
+| LOGO-06 | Final logos are copied to `frontend/public/brand/` and to the admin media library as the default logos (ADM-14). | 🟡 |
+| LOGO-07 | Keep the traced and the polished versions side by side in `design/logo/` so the team can compare them in review. | 🟢 |
 
 ### 4.4 Layout: Header, Nav, Promo Banner
 
@@ -204,7 +224,9 @@ Priority: 🔴 must-have (blocking) · 🟡 should-have · 🟢 nice-to-have
 | CART-05 | Show the **total price** with the promos applied. | 🔴 |
 | CART-06 | **Buy** button builds an order message (items, quantities, promos, total, delivery/pickup, address) and opens WhatsApp with it, addressed to the bar's number. | 🔴 |
 | CART-07 | **Empty cart** button with a **confirmation step** before emptying. | 🔴 |
-| CART-08 | Optionally save the order in the backend for the admin to see. | 🟢 |
+| CART-08 | The order is **saved in the backend** (with an idempotency key, see §4.16) **before** WhatsApp opens, so the admin can see every order and none is lost. If the API is down, the WhatsApp message is still built and the order is queued locally and retried later. | 🔴 |
+| CART-09 | The Buy button is disabled while the order is being sent (no double submit), with a loading state. | 🔴 |
+| CART-10 | The total is **recalculated on the server**; the client total is never trusted. | 🔴 |
 
 ### 4.9 Footer
 
@@ -258,7 +280,7 @@ Priority: 🔴 must-have (blocking) · 🟡 should-have · 🟢 nice-to-have
 | ID | Requirement | Priority |
 |---|---|---|
 | API-01 | FastAPI REST API with OpenAPI docs at `/docs`. | 🔴 |
-| API-02 | PostgreSQL tables: `products`, `categories`, `users`, `sessions`, `promotions`, `posts`, `reviews`, `site_content` (texts, section order, visibility, draft/published), `media` (images, logos), `opening_hours`, `orders` (optional). | 🔴 |
+| API-02 | PostgreSQL tables: `products`, `categories`, `users`, `sessions`, `promotions`, `posts`, `reviews`, `site_content` (texts, section order, visibility, draft/published), `media` (images, logos), `opening_hours`, `orders`, `order_items`, `idempotency_keys`, `jobs` (worker queue / outbox). | 🔴 |
 | API-09 | Media upload endpoint (images, SVG/PNG logos). Files go to object storage (for example Cloudinary or Supabase Storage free tier), not the Render disk, which is ephemeral. SVG uploads are sanitized. | 🔴 |
 | API-10 | Content endpoints for reading draft and published content, saving drafts, publishing, and reordering (drag & drop). | 🔴 |
 | API-03 | Translations for products (EN/ES fields or a translations table). | 🔴 |
@@ -303,7 +325,66 @@ Priority: 🔴 must-have (blocking) · 🟡 should-have · 🟢 nice-to-have
 | DEP-05 | CI: lint + type check + tests + build on every pull request. | 🔴 |
 | DEP-06 | Deploy **only when the whole project is finished and tested** (final phase). Vercel production deploys from `main` only. | 🔴 |
 
-### 4.16 Testing (functional and numeric, not visual)
+### 4.16 Backend Reliability, Security, and Errors
+
+Details: [`docs/reliability.md`](./docs/reliability.md).
+
+#### Rate limiting
+
+| ID | Requirement | Priority |
+|---|---|---|
+| RATE-01 | **API rate limiting** per IP and per route (for example: public GET 120/min, `POST /orders` 10/min, `POST /auth/login` 5/min, uploads 20/min, MCP 60/min). | 🔴 |
+| RATE-02 | Over the limit → `429 Too Many Requests` with a `Retry-After` header and the standard error body (ERR-02). | 🔴 |
+| RATE-03 | Login brute-force protection: temporary lockout after repeated failed attempts. | 🟡 |
+| RATE-04 | Limits configured through env vars; the store can be swapped (memory → Redis) without code changes. | 🟡 |
+
+#### Idempotency and no duplicate or lost orders
+
+| ID | Requirement | Priority |
+|---|---|---|
+| IDEM-01 | Every `POST /api/orders` (and other create endpoints that can be retried) requires an **`Idempotency-Key`** header (UUID generated by the client once per checkout attempt). | 🔴 |
+| IDEM-02 | Keys are stored in an `idempotency_keys` table (key, request hash, status, response, expiry) with a **unique constraint**. A retry with the same key returns the **original response** and creates nothing new. | 🔴 |
+| IDEM-03 | Same key with a different body → `422`. Same key while the first request is still running → `409` (the client retries after a short delay). | 🔴 |
+| IDEM-04 | **No duplicate orders**, even with double clicks, network retries, or concurrent requests (the DB enforces it, not only the UI). | 🔴 |
+| IDEM-05 | **No lost orders**: the order and its follow-up jobs are written in **one DB transaction** (outbox pattern), so nothing is lost if the process crashes. | 🔴 |
+| IDEM-06 | Client side: if the API is down, the order is kept in localStorage with its idempotency key and retried with backoff; the user is told what happened. | 🟡 |
+| IDEM-07 | Expired idempotency keys are cleaned up by the worker (e.g. after 24 h). | 🟢 |
+
+#### Worker
+
+| ID | Requirement | Priority |
+|---|---|---|
+| WRK-01 | **Background worker** that processes jobs from a Postgres-backed queue (`jobs` table, `FOR UPDATE SKIP LOCKED`), so a job is never taken by two workers. | 🔴 |
+| WRK-02 | Jobs: order post-processing (notify admin, update stats), media processing (image resize/optimization), cleanup (expired sessions and idempotency keys), regenerating `llms.txt` and the PDF menu after content changes. | 🔴 |
+| WRK-03 | **Retries with exponential backoff** and a max attempt count; jobs that keep failing go to a **dead-letter** state that is visible in `/admin`. | 🔴 |
+| WRK-04 | Job handlers are **idempotent** (running a job twice has the same effect as running it once). | 🔴 |
+| WRK-05 | Graceful shutdown: finish or release the current job on `SIGTERM`; jobs stuck because of a crash are picked up again after a lock timeout. | 🟡 |
+| WRK-06 | Runs as its own container locally; in production it can run inside the API service process to stay on the free tier. | 🟡 |
+
+#### Docker
+
+| ID | Requirement | Priority |
+|---|---|---|
+| DOCK-01 | **Dockerfile for the backend** (multi-stage, slim Python image, non-root user, healthcheck). The same image runs the API or the worker, depending on the command. | 🔴 |
+| DOCK-02 | Dockerfile for the frontend (for local / CI use; Vercel builds it natively in production). | 🟡 |
+| DOCK-03 | **`docker-compose.yml`**: `postgres`, `api`, `worker`, `frontend`, with a volume for the DB, healthchecks, and `depends_on`. `docker compose up` gives a working stack with migrations and seed data. | 🔴 |
+| DOCK-04 | Compose profile / override to run the test suite against a throwaway Postgres (used locally and in CI). | 🟡 |
+| DOCK-05 | `.dockerignore` files; no secrets in images. | 🔴 |
+
+#### Error handling and messages
+
+| ID | Requirement | Priority |
+|---|---|---|
+| ERR-01 | **Console (server)**: structured logs (JSON in production, readable in dev) with level, timestamp, **request ID**, route, status, and duration. Unhandled exceptions are logged with a stack trace. Secrets and personal data are never logged. | 🔴 |
+| ERR-02 | **Consistent API error format** (RFC 7807 `application/problem+json`): `type`, `title`, `status`, `detail`, `code` (e.g. `ORDER_DUPLICATE`, `RATE_LIMITED`, `VALIDATION_ERROR`), `request_id`, and field errors for validation. | 🔴 |
+| ERR-03 | **Console (browser)**: in dev, clear `console.error` / `console.warn` messages with the error code and request ID; in production, no noisy logs. | 🔴 |
+| ERR-04 | **UI**: user-friendly, translated (EN/ES) messages mapped from the error `code`, shown as toasts or inline errors next to form fields, with a **Retry** action when it makes sense. Raw technical errors are never shown. | 🔴 |
+| ERR-05 | UI states for every data request: loading, empty, error, and offline / API unavailable (for example "We couldn't load the menu, try again"). | 🔴 |
+| ERR-06 | Next.js `error.tsx` / `not-found.tsx` pages (EN/ES) and React error boundaries per section, so one failing section doesn't break the whole page. | 🔴 |
+| ERR-07 | The request ID is shown in admin error messages so they can be matched to server logs. | 🟡 |
+| ERR-08 | Health endpoints: `/health` (liveness) and `/ready` (DB reachable, worker heartbeat). | 🟡 |
+
+### 4.17 Testing (functional and numeric, not visual)
 
 Details: [`docs/testing.md`](./docs/testing.md).
 
@@ -322,9 +403,14 @@ Details: [`docs/testing.md`](./docs/testing.md).
 | TEST-11 | Promo pop-up rules: first visit, dismissed, expired, no active promo. | 🟡 |
 | TEST-12 | i18n: EN and ES message files have the same keys. | 🟡 |
 | TEST-13 | **No visual or snapshot tests.** | 🔴 |
+| TEST-15 | Idempotency: the same key sent twice → one order; N concurrent requests with the same key → one order; same key with a different body → 422. | 🔴 |
+| TEST-16 | Rate limit: request N+1 → 429 with `Retry-After`; the limit resets after the time window. | 🔴 |
+| TEST-17 | Worker: job processed once; a failed job is retried with backoff; dead-letter after max attempts; two workers never take the same job. | 🔴 |
+| TEST-18 | Errors: every error response follows the problem+json format and includes `code` + `request_id`; each error code maps to an EN and an ES UI message. | 🟡 |
+| TEST-19 | Server-side order total equals the cart engine total for the same input (front and back stay in sync). | 🔴 |
 | TEST-14 | **Where to run tests:** short suites (unit tests, the module being changed) run **locally**. Heavy suites (full backend + DB, full suite, build) run **in the cloud on GitHub Actions**, parallelized with a matrix and sharding. Standard runners are free with no minute limit on public repos. | 🔴 |
 
-### 4.17 Repository and AI Agent Setup
+### 4.18 Repository and AI Agent Setup
 
 | ID | Requirement | Priority |
 |---|---|---|
@@ -345,11 +431,11 @@ Details: [`docs/testing.md`](./docs/testing.md).
 | Phase | Name | Scope (requirement IDs) | Depends on | Status |
 |---|---|---|---|---|
 | 0 | 🔴 Repo & Agent Setup | REPO-01…05, AI-01…04 | — | 🔄 In progress |
-| 1 | 🔴 Research & Data | DAT-01…05, DES-01 | — | ⏳ Pending |
+| 1 | 🔴 Research & Data | DAT-01…05, LOGO-01…07, DES-01 | — | ⏳ Pending |
 | 2 | 🔴 Design | DES-02…06 | 1 | ⏳ Pending |
-| 3 | 🔴 Foundations | Repo structure, GEN-01, GEN-02, GEN-09/10, API-01…06, DEP-04, DEP-05, TEST-01, TEST-02, TEST-08, TEST-14 | 0, 1 | ⏳ Pending |
+| 3 | 🔴 Foundations | Repo structure, GEN-01, GEN-02, GEN-09/10, API-01…06, DEP-04, DEP-05, TEST-01, TEST-02, TEST-08, TEST-14, DOCK-01…05, ERR-01…03, ERR-08, RATE-01…04, WRK-01, WRK-03…06 | 0, 1 | ⏳ Pending |
 | 4 | 🔴 Landing | HDR-01…06, PROMO-01…06, HOME-01…06, FTR-01…02, FLT-01…04, GEN-11 | 2, 3 | ⏳ Pending |
-| 5 | 🔴 Menu, Search & Cart | MENU-01…06, SRCH-01…06, CART-01…08 | 3, 4 | ⏳ Pending |
+| 5 | 🔴 Menu, Search & Cart | MENU-01…06, SRCH-01…06, CART-01…10, IDEM-01…07, WRK-02, ERR-04…07 | 3, 4 | ⏳ Pending |
 | 6 | 🔴 Admin, Content Editor & Social | ADM-01…18, SOC-01…07, API-09…10 | 3, 4 | ⏳ Pending |
 | 7 | 🔴 SEO & Agent Readability | SEO-01…08 | 5, 6 | ⏳ Pending |
 | 8 | 🟡 Polish | GEN-03…08, GEN-12, GEN-13 (motion, blur reveal, scrollbar, lazy loading, a11y) | 4–7 | ⏳ Pending |
@@ -391,6 +477,15 @@ Details: [`docs/testing.md`](./docs/testing.md).
 | Deploy | Only at the end: Vercel (front) + Render (API) + Neon (DB) | [`docs/deployment.md`](./docs/deployment.md) |
 
 ## 8. Local Development (to be completed in Phase 3)
+
+```bash
+# Full stack with Docker (recommended)
+cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env.local
+docker compose up --build      # postgres + api + worker + frontend
+# Frontend http://localhost:3000 · API http://localhost:8000/docs
+```
+
+Without Docker:
 
 ```bash
 # Frontend

@@ -51,6 +51,10 @@ _Last updated: 2026-11-29_
 | 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | ⏳ Pending |
 | 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | ⏳ Pending |
 | 1.6 | Extract brand palette | DES-01 | 🔴 | ⏳ Pending |
+| 1.7 | Download logo images (Instagram, Fudo) at max resolution → `design/logo/source/` | LOGO-01 | 🔴 | ⏳ Pending |
+| 1.8 | Vectorize with image-to-SVG (`vtracer` / `potrace`) → `design/logo/traced/` | LOGO-02 | 🔴 | ⏳ Pending |
+| 1.9 | AI polishes the traced SVG (clean paths, palette, viewBox, type) + SVGO → `design/logo/final/` | LOGO-03, LOGO-04 | 🔴 | ⏳ Pending |
+| 1.10 | Logo variants: full, icon, mono, light/dark, header, favicon source → `frontend/public/brand/` | LOGO-05…07, GEN-10 | 🔴 | ⏳ Pending |
 
 ## Phase 2 — Design
 
@@ -71,7 +75,12 @@ _Last updated: 2026-11-29_
 | 3.4 | Test setup: Vitest (frontend), pytest (backend) | TEST-01, TEST-02 | 🔴 | ⏳ Pending |
 | 3.5 | CI on GitHub Actions: parallel jobs (lint, type check, tests, build), Postgres service, cache, `workflow_dispatch`, sharding ready | DEP-05, TEST-08, TEST-14 | 🔴 | ⏳ Pending |
 | 3.6 | `.env.example` (frontend + backend), `.gitignore` | DEP-04 | 🔴 | ⏳ Pending |
-| 3.7 | SVG icon set + SVG logos | GEN-09, GEN-10 | 🟡 | ⏳ Pending |
+| 3.7 | SVG icon set (logos come from 1.7–1.10) | GEN-09 | 🟡 | ⏳ Pending |
+| 3.8 | Dockerfiles (backend multi-stage, frontend) + `docker-compose.yml` (postgres, api, worker, frontend) + `.dockerignore` | DOCK-01…05 | 🔴 | ⏳ Pending |
+| 3.9 | Structured logging + request ID + problem+json errors + `/health` `/ready` (with tests) | ERR-01, ERR-02, ERR-08, TEST-18 | 🔴 | ⏳ Pending |
+| 3.10 | API rate limiting with `slowapi` + login lockout (with tests) | RATE-01…04, TEST-16 | 🔴 | ⏳ Pending |
+| 3.11 | Postgres job queue worker: SKIP LOCKED, retries/backoff, dead-letter, graceful shutdown (with tests) | WRK-01, WRK-03…06, TEST-17 | 🔴 | ⏳ Pending |
+| 3.12 | Frontend error layer: API client mapping `code` → EN/ES messages, toasts, error boundaries, `error.tsx` / `not-found.tsx` | ERR-03…06 | 🔴 | ⏳ Pending |
 
 ## Phase 4 — Landing
 
@@ -101,6 +110,9 @@ _Last updated: 2026-11-29_
 | 5.7 | PDF menu EN/ES + QR + menu landing | MENU-03, MENU-04, MENU-06 | 🔴 | ⏳ Pending |
 | 5.8 | Product search: as you type, ignores accents/case, combined with filters, header icon (with tests) | SRCH-01…05, HDR-06, TEST-10 | 🔴 | ⏳ Pending |
 | 5.9 | Search endpoint `GET /api/products?q=` (with tests) | SRCH-06, TEST-10 | 🟡 | ⏳ Pending |
+| 5.10 | `POST /api/orders` with Idempotency-Key, server-side total, outbox job in the same transaction (with tests) | CART-08, CART-10, IDEM-01…05, IDEM-07, TEST-15, TEST-19 | 🔴 | ⏳ Pending |
+| 5.11 | Client checkout: disable button while sending, offline queue with retry, error messages | CART-09, IDEM-06, ERR-04, ERR-05 | 🔴 | ⏳ Pending |
+| 5.12 | Worker jobs: order post-processing, media resize, `llms.txt`/PDF regeneration, cleanup | WRK-02 | 🟡 | ⏳ Pending |
 
 ## Phase 6 — Admin, Content Editor & Social
 

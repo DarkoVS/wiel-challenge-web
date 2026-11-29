@@ -22,6 +22,11 @@
 | TEST-10 | **Search** | Accent- and case-insensitive (`cafe` finds `Café`); partial matches; matches name and description; EN/ES; empty query returns everything; no results |
 | TEST-11 | **Promo pop-up rules** | Shown on the first visit; not shown again after it is closed (until it expires or the promo changes); not shown when there is no active promo |
 | TEST-09 | **llms.txt** | Generated content includes current prices, hours, and active promos from the DB |
+| TEST-15 | **Idempotency** | Same key twice → 1 order; 10 concurrent requests with the same key → 1 order; same key with a different body → 422; in progress → 409 |
+| TEST-16 | **Rate limit** | Request N+1 → 429 + `Retry-After`; the window resets |
+| TEST-17 | **Worker** | Job runs once; failure → retry with backoff; dead-letter after max attempts; two workers never take the same job |
+| TEST-18 | **Errors** | problem+json shape, `code` + `request_id`; every code has EN and ES UI messages |
+| TEST-19 | **Server total** | Server order total == client cart engine total for the same fixtures |
 | TEST-12 | **i18n** | EN and ES message files have the same keys (no missing translations) |
 
 ## Local vs. cloud (instructions for AI agents)

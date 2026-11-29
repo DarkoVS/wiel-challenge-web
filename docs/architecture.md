@@ -37,6 +37,9 @@
 | `api/content.py` | Site texts, section order, visibility, draft/published |
 | `api/media.py` | Upload images and logos to object storage (SVG sanitized) |
 | `api/posts.py` | Social media post drafts |
+| `api/orders.py` | Create orders with an `Idempotency-Key`; server-side total; outbox job |
+| `core/` | Config, structured logging, problem+json errors, rate limiting, idempotency |
+| `worker/` | Postgres job queue worker (`SKIP LOCKED`), retries, dead-letter. See [`reliability.md`](./reliability.md) |
 | `mcp/` | MCP server (nice-to-have) |
 
 ## Key rule

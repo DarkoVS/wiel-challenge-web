@@ -16,7 +16,10 @@
 - Created the agent config: `AGENTS.md` (mandatory rules), `CLAUDE.md` (imports `AGENTS.md`), `PENDING.md`, `LASTCONTEXT.md`, and `docs/`.
 - Added to scope: product search (SRCH-*), promo pop-up on site entry (PROMO-*), functional testing (TEST-*), and repo/agent rules (REPO-*, AI-*).
 - Testing rule: short suites run locally; heavy suites run in parallel on GitHub Actions (free and unlimited on public repos).
-- Made the initial commit on `main` and created `develop` from `main` **locally**. Not pushed yet: waiting for the user to decide the target repo (personal public repo, REPO-01).
+- Made the initial commit on `main` and created `develop` from `main`.
+- Added backend reliability: rate limiting (RATE-*), idempotency keys + outbox so there are no duplicate or lost orders (IDEM-*), a Postgres-backed worker (WRK-*), Docker + Compose (DOCK-*), and error handling in the console and the UI (ERR-*). See `docs/reliability.md`.
+- Added the logo pipeline (LOGO-*): download logos → image-to-SVG → AI polish → SVGO → variants.
+- Pushed `main` and `develop` to `origin` (`wielstudio/wiel-challenge-web`).
 
 ## Key decisions
 
@@ -40,7 +43,7 @@
 ## Next step
 
 1. 🟡 Protect `main` / `develop` on GitHub (PENDING 0.5–0.6).
-2. 🔴 Start Phase 1: create `feature/DAT-01-scrape-fudo-menu` from `develop` and scrape the Fudo menu.
+2. 🔴 Start Phase 1: create `feature/DAT-01-scrape-fudo-menu` from `develop` and scrape the Fudo menu, then `feature/LOGO-01-logo-pipeline`.
 
 ## History
 

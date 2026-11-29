@@ -57,6 +57,8 @@ Rules:
 - Icons are monochrome SVG; logos are SVG.
 - Every hover state has a subtle transition; respect `prefers-reduced-motion`.
 - Business logic (cart totals, promos, opening hours, WhatsApp message) lives in **pure functions** so it can be unit tested.
+- Backend reliability ([`docs/reliability.md`](./docs/reliability.md)): every create endpoint that can be retried uses an **Idempotency-Key**; side effects go through the **outbox + worker**; all routes are **rate limited**; all errors use **problem+json** with `code` + `request_id`; the UI shows translated messages, never raw errors.
+- Everything runs with `docker compose up`.
 - Never commit secrets. Use `.env` (gitignored) and keep `.env.example` up to date.
 - Do not add generic "AI slop" styling. Follow the Figma design and [`docs/`](./docs/README.md).
 

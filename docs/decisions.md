@@ -4,6 +4,8 @@ Add a row for every decision that changes the stack, the workflow, or the scope.
 
 | # | Date | Decision | Reason | Alternatives considered |
 |---|---|---|---|---|
+| 010 | 2026-11-29 | Logo pipeline: download → image-to-SVG (`vtracer` / `potrace`) → AI polish → SVGO | We get a clean vector logo from the low-res images we have | Redraw from scratch |
+| 009 | 2026-11-29 | Postgres-backed job queue + outbox + idempotency keys; `slowapi` rate limiting; Docker Compose | No duplicate or lost orders without paid services (no Redis/queue needed on the free tier) | Celery + Redis, RQ |
 | 008 | 2026-11-29 | Product search + promo pop-up on site entry added to scope | Requested by the team | — |
 | 007 | 2026-11-29 | `AGENTS.md` is the mandatory agent config; `CLAUDE.md` imports it; `PENDING.md` + `LASTCONTEXT.md` are updated before every commit | Context is never lost between sessions, agents, or people | Only a README |
 | 006 | 2026-11-29 | Gitflow (`main` ← `release` ← `develop` ← `feature/*`), one commit per task | Team practice; keeps `main` always stable | Trunk-based |
