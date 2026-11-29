@@ -1,0 +1,152 @@
+# PENDING — Tasks and Phases
+
+> Read with [`AGENTS.md`](./AGENTS.md) and [`LASTCONTEXT.md`](./LASTCONTEXT.md) at the start of every session.
+> **Update this file before every task commit.** Requirement IDs refer to [`README.md` §4](./README.md#4-requirements).
+
+**Legend:** 🔴 blocking / urgent · 🟡 next · 🟢 later · ⚪ backlog · ✅ done
+**Status:** ✅ Done · 🔄 In progress · ⏳ Pending · ⛔ Blocked
+
+_Last updated: 2026-11-29_
+
+---
+
+## Phases overview
+
+| # | Phase | Priority | Status | Depends on |
+|---|---|---|---|---|
+| 0 | Project setup & agent config | ✅ | 🔄 In progress | — |
+| 1 | Research & Data (scraping) | 🔴 | ⏳ Pending | 0 |
+| 2 | Design (Figma) | 🔴 | ⏳ Pending | 1 |
+| 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | ⏳ Pending | 0, 1 |
+| 4 | Landing (home) | 🔴 | ⏳ Pending | 2, 3 |
+| 5 | Menu, Search & Cart | 🔴 | ⏳ Pending | 3, 4 |
+| 6 | Admin, Content Editor & Social | 🔴 | ⏳ Pending | 3, 4 |
+| 7 | SEO & Agent Readability | 🔴 | ⏳ Pending | 5, 6 |
+| 8 | Polish (motion, a11y, performance) | 🟡 | ⏳ Pending | 4–7 |
+| 9 | Release, Deploy & QA | 🔴 | ⏳ Pending | 8 |
+| 10 | MCP server (nice-to-have) | 🟢 | ⏳ Pending | 9 |
+
+---
+
+## Phase 0 — Project setup & agent config
+
+| # | Task | Priority | Status |
+|---|---|---|---|
+| 0.1 | Clone repo and connect remote | ✅ | ✅ Done |
+| 0.2 | README with stack, requirements, and phases | ✅ | ✅ Done |
+| 0.3 | `AGENTS.md`, `CLAUDE.md`, `PENDING.md`, `LASTCONTEXT.md`, `docs/` | ✅ | ✅ Done |
+| 0.4 | Initial commit on `main`, create `develop` from `main` (local) | ✅ | ✅ Done |
+| 0.5 | Protect `main` and `develop` on GitHub (require a PR, require CI to pass) | 🟡 | ⏳ Pending |
+| 0.6 | Set `develop` as the default branch for PRs | 🟡 | ⏳ Pending |
+| 0.7 | Get missing inputs: Google Maps profile link, Figma file link, bar WhatsApp number | 🔴 | ⏳ Pending |
+| 0.8 | Create a **public repo on the personal GitHub account** and push `main` + `develop` (REPO-01) | 🔴 | ⏳ Pending — waiting for user |
+
+## Phase 1 — Research & Data
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | ⏳ Pending |
+| 1.2 | Collect logo + extra images from Instagram | DAT-02 | 🔴 | ⏳ Pending |
+| 1.3 | Get real Google rating, review count, and reviews | DAT-03 | 🔴 | ⏳ Pending |
+| 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | ⏳ Pending |
+| 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | ⏳ Pending |
+| 1.6 | Extract brand palette | DES-01 | 🔴 | ⏳ Pending |
+
+## Phase 2 — Design
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 2.1 | Benchmark real bar / restaurant sites (no AI slop) | DES-04 | 🔴 | ⏳ Pending |
+| 2.2 | Write the Figma design brief / prompt | DES-03 | 🔴 | ⏳ Pending |
+| 2.3 | Figma design: mobile, laptop, desktop | DES-02, DES-05 | 🔴 | ⏳ Pending |
+| 2.4 | Export design tokens | DES-06 | 🟡 | ⏳ Pending |
+
+## Phase 3 — Foundations
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 3.1 | Next.js app skeleton + Tailwind + i18n (EN/ES) | GEN-01, GEN-02 | 🔴 | ⏳ Pending |
+| 3.2 | FastAPI skeleton + SQLAlchemy + Alembic + Postgres (local Docker) | API-01, API-02 | 🔴 | ⏳ Pending |
+| 3.3 | Seed script from scraped data | API-06 | 🔴 | ⏳ Pending |
+| 3.4 | Test setup: Vitest (frontend), pytest (backend) | TEST-01, TEST-02 | 🔴 | ⏳ Pending |
+| 3.5 | CI on GitHub Actions: parallel jobs (lint, type check, tests, build), Postgres service, cache, `workflow_dispatch`, sharding ready | DEP-05, TEST-08, TEST-14 | 🔴 | ⏳ Pending |
+| 3.6 | `.env.example` (frontend + backend), `.gitignore` | DEP-04 | 🔴 | ⏳ Pending |
+| 3.7 | SVG icon set + SVG logos | GEN-09, GEN-10 | 🟡 | ⏳ Pending |
+
+## Phase 4 — Landing
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 4.1 | Promo banner + header + nav + language switcher + Order button | HDR-01…05 | 🔴 | ⏳ Pending |
+| 4.2 | Hero image carousel | HOME-02 | 🔴 | ⏳ Pending |
+| 4.3 | Featured products carousel | HOME-03 | 🔴 | ⏳ Pending |
+| 4.4 | Reviews carousel with real Google rating | HOME-04 | 🔴 | ⏳ Pending |
+| 4.5 | Live opening hours + Open/Closed (with tests) | HOME-05, TEST-05 | 🔴 | ⏳ Pending |
+| 4.6 | Contact + map | HOME-06 | 🔴 | ⏳ Pending |
+| 4.7 | Footer | FTR-01, FTR-02 | 🔴 | ⏳ Pending |
+| 4.8 | WhatsApp button, mock chatbot, Go to top | FLT-01…04 | 🔴 | ⏳ Pending |
+| 4.9 | Favicon | GEN-11 | 🟡 | ⏳ Pending |
+| 4.10 | Promo pop-up on site entry: show-once rules, a11y, lazy loaded (with tests) | PROMO-01…04, PROMO-06, TEST-11 | 🔴 | ⏳ Pending |
+
+## Phase 5 — Menu & Cart
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 5.1 | `/menu` page by category from the API | MENU-01, MENU-02, MENU-05 | 🔴 | ⏳ Pending |
+| 5.2 | Cart store + persistence (with tests) | CART-01, CART-02, TEST-03 | 🔴 | ⏳ Pending |
+| 5.3 | Promo engine (with tests) | CART-03, CART-05, TEST-03 | 🔴 | ⏳ Pending |
+| 5.4 | Delivery / pickup | CART-04 | 🔴 | ⏳ Pending |
+| 5.5 | WhatsApp order message (with tests) | CART-06, TEST-04 | 🔴 | ⏳ Pending |
+| 5.6 | Empty cart with confirmation | CART-07 | 🔴 | ⏳ Pending |
+| 5.7 | PDF menu EN/ES + QR + menu landing | MENU-03, MENU-04, MENU-06 | 🔴 | ⏳ Pending |
+| 5.8 | Product search: as you type, ignores accents/case, combined with filters, header icon (with tests) | SRCH-01…05, HDR-06, TEST-10 | 🔴 | ⏳ Pending |
+| 5.9 | Search endpoint `GET /api/products?q=` (with tests) | SRCH-06, TEST-10 | 🟡 | ⏳ Pending |
+
+## Phase 6 — Admin, Content Editor & Social
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 6.1 | Auth: login with prefilled mock credentials, sessions (with tests) | ADM-02, ADM-03, API-04, TEST-06 | 🔴 | ⏳ Pending |
+| 6.2 | Products / promos / hours / users CRUD (with tests) | ADM-04…07, TEST-07 | 🔴 | ⏳ Pending |
+| 6.3 | Split-screen editor with live preview | ADM-08…10 | 🔴 | ⏳ Pending |
+| 6.4 | Drag & drop reordering | ADM-11 | 🔴 | ⏳ Pending |
+| 6.5 | Texts EN/ES, images, logo uploads, media library | ADM-12…14, ADM-18, API-09 | 🔴 | ⏳ Pending |
+| 6.6 | Draft / publish, show/hide, undo | ADM-15…17, API-10 | 🟡 | ⏳ Pending |
+| 6.7 | Social media post editor | SOC-01…07 | 🔴 | ⏳ Pending |
+| 6.8 | Promo pop-up management in admin (content, dates, toggle, preview) | PROMO-05 | 🟡 | ⏳ Pending |
+
+## Phase 7 — SEO & Agent Readability
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 7.1 | Metadata, hreflang, OG, sitemap, robots | SEO-01…03 | 🔴 | ⏳ Pending |
+| 7.2 | JSON-LD structured data | SEO-04 | 🔴 | ⏳ Pending |
+| 7.3 | `/llms.txt` + `/llms-full.txt` generated from the DB (with tests) | SEO-05…07, TEST-09 | 🔴 | ⏳ Pending |
+
+## Phase 8 — Polish
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 8.1 | Transitions, animations, blur reveal on scroll | GEN-05…07 | 🟡 | ⏳ Pending |
+| 8.2 | Custom scrollbar | GEN-08 | 🟢 | ⏳ Pending |
+| 8.3 | Lazy loading + performance (Lighthouse ≥ 90) | GEN-04, GEN-13 | 🔴 | ⏳ Pending |
+| 8.4 | Accessibility pass | GEN-12 | 🟡 | ⏳ Pending |
+| 8.5 | Responsive check: mobile, laptop, desktop | GEN-03 | 🔴 | ⏳ Pending |
+
+## Phase 9 — Release, Deploy & QA (only when everything is finished)
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 9.1 | `release/1.0.0` from `develop`, full test run | — | 🔴 | ⏳ Pending |
+| 9.2 | DB on Neon + migrations + seed | DEP-03 | 🔴 | ⏳ Pending |
+| 9.3 | Backend on Render + `/health` + keep-alive | DEP-02, API-07 | 🔴 | ⏳ Pending |
+| 9.4 | Frontend on Vercel (production from `main`) | DEP-01 | 🔴 | ⏳ Pending |
+| 9.5 | Cross-device QA + merge release to `main` and `develop` | — | 🔴 | ⏳ Pending |
+
+## Phase 10 — MCP (nice-to-have)
+
+| # | Task | Req. IDs | Priority | Status |
+|---|---|---|---|---|
+| 10.1 | MCP server with read-only tools | MCP-01, MCP-02 | 🟢 | ⏳ Pending |
+| 10.2 | `build_order` tool | MCP-03 | 🟢 | ⏳ Pending |
+| 10.3 | Admin tools behind a token, docs, rate limiting | MCP-04…06 | ⚪ | ⏳ Pending |
