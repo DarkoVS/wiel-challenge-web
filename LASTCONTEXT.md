@@ -6,10 +6,21 @@
 ## Current state
 
 - **Date:** 2026-11-29
-- **Branch:** `main` (initial commit), `develop` created from `main`
+- **Branch:** `feature/REPO-05-branch-protection-docs` (from local `develop`; documentation only)
 - **Phase:** 0 — Project setup & agent config (see [`PENDING.md`](./PENDING.md))
 
+- **REPO-05 partially complete (user-reported, not independently verified):** branch protection on the personal fork requires PRs for both `main` and `develop` and disallows bypassing the rules. Required approvals are disabled. CI is not configured; required passing checks remain pending until Phase 3 task 3.5 provides them.
+
 ## What was done in the last session
+
+### Task 0.5 — REPO-05
+
+- User reports PRs required and bypass disallowed for `main` and `develop` on the personal fork, with required approvals disabled. This is user-reported, not independently verified. Required passing CI checks remain pending Phase 3 task 3.5; REPO-05 is only partially complete.
+- Only this task's status and context updates are prepared here. Other setup tasks and DAT-01 have separate worktrees.
+- Verification: local documentation scope and whitespace checks; no application code changed. CI/security settings were not changed.
+- The user authorized one local commit for this task. Pushes and merges remain unauthorized.
+
+### Earlier setup context
 
 - Cloned `wielstudio/wiel-challenge-web` (it was empty).
 - Wrote `README.md`: stack, execution order, requirements with IDs (GEN, DES, DAT, HDR, HOME, FLT, MENU, CART, FTR, ADM, SOC, API, SEO, MCP, TEST, DEP), and phases.
@@ -42,8 +53,8 @@
 
 ## Next step
 
-1. 🟡 Protect `main` / `develop` on GitHub (PENDING 0.5–0.6).
-2. 🔴 Start Phase 1: create `feature/DAT-01-scrape-fudo-menu` from `develop` and scrape the Fudo menu, then `feature/LOGO-01-logo-pipeline`.
+1. Review task 0.5 documentation on `feature/REPO-05-branch-protection-docs`. One local task commit is authorized. Obtain explicit approval before pushing or merging.
+2. Keep other setup tasks and DAT-01 separate.
 
 ## History
 
