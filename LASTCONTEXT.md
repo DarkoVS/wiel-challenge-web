@@ -6,10 +6,21 @@
 ## Current state
 
 - **Date:** 2026-11-29
-- **Branch:** `main` (initial commit), `develop` created from `main`
+- **Branch:** `feature/REPO-01-personal-repository-docs` (from local `develop`; documentation only)
 - **Phase:** 0 — Project setup & agent config (see [`PENDING.md`](./PENDING.md))
 
+- **REPO-01 complete:** user confirmed public fork `https://github.com/DarkoVS/wiel-challenge-web` with both branches. Local configuration verified: `origin` points to the fork, `upstream` to `wielstudio/wiel-challenge-web`; `main` tracks `origin/main` and `develop` tracks `origin/develop`.
+
 ## What was done in the last session
+
+### Task 0.8 — REPO-01
+
+- User confirmed the public fork `https://github.com/DarkoVS/wiel-challenge-web` and both branches. Local configuration confirms `origin` points to the personal fork, `upstream` to `wielstudio/wiel-challenge-web`, and local `main`/`develop` track their respective `origin` branches. Remote GitHub state was not independently rechecked during this separation.
+- Only this task's status and context updates are prepared here. Other setup tasks and DAT-01 have separate worktrees.
+- Verification: local documentation scope and whitespace checks; no application code changed. CI/security settings were not changed.
+- The user authorized one local commit for this task. Pushes and merges remain unauthorized.
+
+### Earlier setup context
 
 - Cloned `wielstudio/wiel-challenge-web` (it was empty).
 - Wrote `README.md`: stack, execution order, requirements with IDs (GEN, DES, DAT, HDR, HOME, FLT, MENU, CART, FTR, ADM, SOC, API, SEO, MCP, TEST, DEP), and phases.
@@ -34,7 +45,6 @@
 
 ## Open questions / missing inputs
 
-- **Public repo on the personal GitHub account** (REPO-01): does the user create it, or does the agent create it with `gh repo create`? Then push `main` + `develop` there.
 - Google Maps / Business profile link of the bar (for the real rating and the map).
 - Figma file link.
 - Bar WhatsApp number for checkout.
@@ -42,8 +52,8 @@
 
 ## Next step
 
-1. 🟡 Protect `main` / `develop` on GitHub (PENDING 0.5–0.6).
-2. 🔴 Start Phase 1: create `feature/DAT-01-scrape-fudo-menu` from `develop` and scrape the Fudo menu, then `feature/LOGO-01-logo-pipeline`.
+1. Review task 0.8 documentation on `feature/REPO-01-personal-repository-docs`. One local task commit is authorized. Obtain explicit approval before pushing or merging.
+2. Keep other setup tasks and DAT-01 separate.
 
 ## History
 
