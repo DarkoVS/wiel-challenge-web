@@ -6,10 +6,21 @@
 ## Current state
 
 - **Date:** 2026-11-29
-- **Branch:** `main` (initial commit), `develop` created from `main`
+- **Branch:** `feature/REPO-02-default-branch-docs` (from local `develop`; documentation only)
 - **Phase:** 0 — Project setup & agent config (see [`PENDING.md`](./PENDING.md))
 
+- **Task 0.6:** user confirmed `develop` is the default branch on personal fork `DarkoVS/wiel-challenge-web` (not independently verified).
+
 ## What was done in the last session
+
+### Task 0.6 — REPO-02
+
+- User confirmed `develop` is the default branch on `DarkoVS/wiel-challenge-web`. This is user-reported, not independently verified. Task 0.6 is recorded separately from repository creation and protection; REPO-02 is the related Gitflow requirement, not a claim that all Gitflow work is complete.
+- Only this task's status and context updates are prepared here. Other setup tasks and DAT-01 have separate worktrees.
+- Verification: local documentation scope and whitespace checks; no application code changed. CI/security settings were not changed.
+- The user authorized one local commit for this task. Pushes and merges remain unauthorized.
+
+### Earlier setup context
 
 - Cloned `wielstudio/wiel-challenge-web` (it was empty).
 - Wrote `README.md`: stack, execution order, requirements with IDs (GEN, DES, DAT, HDR, HOME, FLT, MENU, CART, FTR, ADM, SOC, API, SEO, MCP, TEST, DEP), and phases.
@@ -42,9 +53,11 @@
 
 ## Next step
 
-1. 🟡 Protect `main` / `develop` on GitHub (PENDING 0.5–0.6).
-2. 🔴 Start Phase 1: create `feature/DAT-01-scrape-fudo-menu` from `develop` and scrape the Fudo menu, then `feature/LOGO-01-logo-pipeline`.
+1. Review task 0.6 documentation on `feature/REPO-02-default-branch-docs`. One local task commit is authorized. Obtain explicit approval before pushing or merging.
+2. Keep other setup tasks and DAT-01 separate.
 
 ## History
+
+- 2026-11-29 — User confirmed `develop` is now the default branch on personal fork `DarkoVS/wiel-challenge-web` (PENDING 0.6 complete; not independently verified).
 
 - 2026-11-29 — Phase 0 setup (this entry).
