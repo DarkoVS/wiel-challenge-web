@@ -1,0 +1,1272 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "file": "fudo-menu.json",
+    "url": "https://menu.fu.do/holandeserrante",
+    "capturedAt": "2026-11-29T20:43:07.515Z",
+    "sha256": "7cdc6cc20132f55e63cb47704852d2a89fd51476ab272a4bb46c4309187ced86"
+  },
+  "restaurant": {
+    "name": "Holandes Errante",
+    "currency": "ARS",
+    "countryCode": "ar"
+  },
+  "categories": [
+    {
+      "sourceId": 3,
+      "parentSourceId": null,
+      "name": {
+        "es": "Burgers",
+        "en": null
+      },
+      "position": 100000
+    },
+    {
+      "sourceId": 9,
+      "parentSourceId": null,
+      "name": {
+        "es": "Cervezas",
+        "en": null
+      },
+      "position": 100000
+    },
+    {
+      "sourceId": 10,
+      "parentSourceId": null,
+      "name": {
+        "es": "Entradas",
+        "en": null
+      },
+      "position": 100000
+    },
+    {
+      "sourceId": 7,
+      "parentSourceId": null,
+      "name": {
+        "es": "Sandwiches",
+        "en": null
+      },
+      "position": 100000
+    },
+    {
+      "sourceId": 8,
+      "parentSourceId": null,
+      "name": {
+        "es": "Ensaladas",
+        "en": null
+      },
+      "position": 100000
+    }
+  ],
+  "products": [
+    {
+      "sourceId": 1204,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Argenta",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, Blend Holandes 130gr, Provoleta, Tomates asados y salsa Mayochimi + papas fritas\n",
+        "en": null
+      },
+      "position": 100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1900000,
+        "deliveryMinor": 1900000,
+        "pickupMinor": 1900000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1204?updatedAt=1784839981",
+        "file": "images/1204.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1207,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Classic Burger",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, Blend Holandes 130gr, lechuga, tomate y salsa Kraken + papas fritas",
+        "en": null
+      },
+      "position": 200000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1850000,
+        "deliveryMinor": 1850000,
+        "pickupMinor": 1850000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1207?updatedAt=1784840002",
+        "file": "images/1207.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1205,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Blue Samba",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, Blend Holandes 130gr, queso azul, panceta, rucula y una pizca de reduccion de aceto + papas fritas",
+        "en": null
+      },
+      "position": 300000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1900000,
+        "deliveryMinor": 1900000,
+        "pickupMinor": 1900000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1205?updatedAt=1784840017",
+        "file": "images/1205.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1211,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Oklahoma",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa , Blend holandes 130 gr ,cheddar , cebolla grillada , pepinos agridulces , ketchup + papas fritas",
+        "en": null
+      },
+      "position": 600000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1900000,
+        "deliveryMinor": 1900000,
+        "pickupMinor": 1900000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1211?updatedAt=1784840029",
+        "file": "images/1211.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1208,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Big Holanda",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, Blend Holandes 130gr, Cheddar, huevo, cebolla crispy, panceta y salsa kraken + papas fritas",
+        "en": null
+      },
+      "position": 700000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1950000,
+        "deliveryMinor": 1950000,
+        "pickupMinor": 1950000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1208?updatedAt=1784840782",
+        "file": "images/1208.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1206,
+      "sourceCategoryId": 3,
+      "categorySourceId": 3,
+      "sellAlone": true,
+      "name": {
+        "es": "Cheese",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, Blend Holandes 130gr, cheddar, ketchup y cebolla morada + papas fritas",
+        "en": null
+      },
+      "position": 800000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1750000,
+        "deliveryMinor": 1750000,
+        "pickupMinor": 1750000
+      },
+      "optionGroups": [
+        {
+          "sourceId": 62,
+          "name": {
+            "es": "Medallón x 1",
+            "en": null
+          },
+          "title": {
+            "es": null,
+            "en": null
+          },
+          "minQuantity": 1,
+          "maxQuantity": 1,
+          "priceAggregation": "SUM",
+          "choices": [
+            {
+              "productSourceId": 339,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 340,
+              "maxQuantity": 1,
+              "surchargeMinor": 0
+            },
+            {
+              "productSourceId": 1212,
+              "maxQuantity": 1,
+              "surchargeMinor": 450000
+            },
+            {
+              "productSourceId": 1336,
+              "maxQuantity": 1,
+              "surchargeMinor": 650000
+            }
+          ]
+        }
+      ],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1206?updatedAt=1784840043",
+        "file": "images/1206.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 632,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Amber lager - Minga - P1LT",
+        "en": null
+      },
+      "description": {
+        "es": "Cerveza roja, Maltas tostadas y caramelo. IBU 20 // ABV 5% + Pet 1 litro",
+        "en": null
+      },
+      "position": 100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/632?updatedAt=1795561330",
+        "file": "images/632.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 633,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Amber lager - Minga - P2LT",
+        "en": null
+      },
+      "description": {
+        "es": "Amber lager - Minga Cerveza roja, Maltas tostadas y caramelo. IBU 20 // ABV 5% + PET descartable x 2 Litros",
+        "en": null
+      },
+      "position": 200000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2400000,
+        "deliveryMinor": 2400000,
+        "pickupMinor": 2400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/633?updatedAt=1795562359",
+        "file": "images/633.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1271,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Honey - Minga P1LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 800000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1271?updatedAt=1795561742",
+        "file": "images/1271.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1120,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Honey - Minga - P2LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 900000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2400000,
+        "deliveryMinor": 2400000,
+        "pickupMinor": 2400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1120?updatedAt=1795562503",
+        "file": "images/1120.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1202,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "German Pilsen - Mur P2LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 1100000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2400000,
+        "deliveryMinor": 2400000,
+        "pickupMinor": 2400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1202?updatedAt=1795562325",
+        "file": "images/1202.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1215,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "German Pilsen - P1LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 1300000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1215?updatedAt=1795562586",
+        "file": "images/1215.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1282,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "American IPA - Mur - P1LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 1400000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1600000,
+        "deliveryMinor": 1600000,
+        "pickupMinor": 1600000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1282?updatedAt=1795561942",
+        "file": "images/1282.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 59,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "American IPA - Mur - P2LT",
+        "en": null
+      },
+      "description": {
+        "es": "",
+        "en": null
+      },
+      "position": 1500000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2800000,
+        "deliveryMinor": 2800000,
+        "pickupMinor": 2800000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/59?updatedAt=1795562541",
+        "file": "images/59.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1321,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Tornado  - Minga - P1LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 1600000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1321?updatedAt=1795562568",
+        "file": "images/1321.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1308,
+      "sourceCategoryId": 9,
+      "categorySourceId": 9,
+      "sellAlone": true,
+      "name": {
+        "es": "Tornado - Minga - P2LT",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 1700000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2400000,
+        "deliveryMinor": 2400000,
+        "pickupMinor": 2400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1308?updatedAt=1795562617",
+        "file": "images/1308.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1123,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Muzzarelitas",
+        "en": null
+      },
+      "description": {
+        "es": "Muzzarelitas rebozadas con salsa pomodoro (5u)",
+        "en": null
+      },
+      "position": 100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1600000,
+        "deliveryMinor": 1600000,
+        "pickupMinor": 1600000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1123?updatedAt=1784846979",
+        "file": "images/1123.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1230,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Empanadas de carne norteñas",
+        "en": null
+      },
+      "description": {
+        "es": "Empanadas de carne norteñas con papa y carne cortada cuchillo. Viene con salsa yasgua (de tomate) y limón (3u)",
+        "en": null
+      },
+      "position": 200000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1300000,
+        "deliveryMinor": 1300000,
+        "pickupMinor": 1300000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1230?updatedAt=1784846998",
+        "file": "images/1230.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1074,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Buñuelos de acelga",
+        "en": null
+      },
+      "description": {
+        "es": "Acompañados con alioli de albahaca y limon asado",
+        "en": null
+      },
+      "position": 300000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1074?updatedAt=1784841414",
+        "file": "images/1074.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1081,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Faina",
+        "en": null
+      },
+      "description": {
+        "es": "2 porciones de faina , tomates cherrys asados , alioli de albahaca , polvo de aceitunas negras y gremolatta",
+        "en": null
+      },
+      "position": 400000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1050000,
+        "deliveryMinor": 1050000,
+        "pickupMinor": 1050000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1081?updatedAt=1784841508",
+        "file": "images/1081.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1083,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Tortilla de papa",
+        "en": null
+      },
+      "description": {
+        "es": "Sale babé",
+        "en": null
+      },
+      "position": 500000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1083?updatedAt=1784843641",
+        "file": "images/1083.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1086,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Papas Baston",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 700000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1400000,
+        "deliveryMinor": 1400000,
+        "pickupMinor": 1400000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1086?updatedAt=1795563133",
+        "file": "images/1086.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1217,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Croquetas de osobuco",
+        "en": null
+      },
+      "description": {
+        "es": "Croquetas de panceta y bechamel con aliolo y pickle de cebolla morada",
+        "en": null
+      },
+      "position": 900000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1600000,
+        "deliveryMinor": 1600000,
+        "pickupMinor": 1600000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1217?updatedAt=1784843623",
+        "file": "images/1217.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1079,
+      "sourceCategoryId": 10,
+      "categorySourceId": 10,
+      "sellAlone": true,
+      "name": {
+        "es": "Papas Holandes 🌶️",
+        "en": null
+      },
+      "description": {
+        "es": "Acompaña salsa brava y alioli",
+        "en": null
+      },
+      "position": 1000000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1450000,
+        "deliveryMinor": 1450000,
+        "pickupMinor": 1450000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1079?updatedAt=1784848824",
+        "file": "images/1079.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 21,
+      "sourceCategoryId": 7,
+      "categorySourceId": 7,
+      "sellAlone": true,
+      "name": {
+        "es": "El gran atraco ",
+        "en": null
+      },
+      "description": {
+        "es": "Bondiola ahumada en quebracho desmechada en fondo de cerveza y barbacoa ,cheddar, coleslaw , pan de viena de masa madre + papas fritas",
+        "en": null
+      },
+      "position": 100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2100000,
+        "deliveryMinor": 2100000,
+        "pickupMinor": 2100000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/21?updatedAt=1784841788",
+        "file": "images/21.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 216,
+      "sourceCategoryId": 7,
+      "categorySourceId": 7,
+      "sellAlone": true,
+      "name": {
+        "es": "Smoky  bay",
+        "en": null
+      },
+      "description": {
+        "es": "Brisket ahumado en quebracho colorado por 8 horas , queso fundido , alioli de albahaca , criochurri ( criolla + chimichurri) en pan de viena de masa madre + papas fritas",
+        "en": null
+      },
+      "position": 200000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 2150000,
+        "deliveryMinor": 2150000,
+        "pickupMinor": 2150000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/216?updatedAt=1784850973",
+        "file": "images/216.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 19,
+      "sourceCategoryId": 7,
+      "categorySourceId": 7,
+      "sellAlone": true,
+      "name": {
+        "es": "Rusty ",
+        "en": null
+      },
+      "description": {
+        "es": "Pechuga de pollo marinada en limon y especias , queso fundido , tomates secos , rucula con reduccion de aceto y salsa alioli enpan de viena ( masa madre) + papas fritas",
+        "en": null
+      },
+      "position": 300000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1900000,
+        "deliveryMinor": 1900000,
+        "pickupMinor": 1900000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/19?updatedAt=1784841361",
+        "file": "images/19.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1107,
+      "sourceCategoryId": 7,
+      "categorySourceId": 7,
+      "sellAlone": true,
+      "name": {
+        "es": "Sandwich Corsario ",
+        "en": null
+      },
+      "description": {
+        "es": "Pan de papa, parmesano , panceta , lechuga morada y salsa caesar + papas fritas",
+        "en": null
+      },
+      "position": 400000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1800000,
+        "deliveryMinor": 1800000,
+        "pickupMinor": 1800000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1107?updatedAt=1784842418",
+        "file": "images/1107.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 223,
+      "sourceCategoryId": 8,
+      "categorySourceId": 8,
+      "sellAlone": true,
+      "name": {
+        "es": "Ensalada Caesar",
+        "en": null
+      },
+      "description": {
+        "es": "Mix de verdes, panceta , queso parmesano , croutons, pollo a la plancha y aderezo caesar",
+        "en": null
+      },
+      "position": 100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1800000,
+        "deliveryMinor": 1800000,
+        "pickupMinor": 1800000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/223?updatedAt=1784850445",
+        "file": "images/223.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 1103,
+      "sourceCategoryId": 8,
+      "categorySourceId": 8,
+      "sellAlone": true,
+      "name": {
+        "es": "French Salad",
+        "en": null
+      },
+      "description": {
+        "es": "Mix de verdes , peras y hongos asados , queso azul , reduccion de aceto y praline de almendras picadas",
+        "en": null
+      },
+      "position": 200000,
+      "availableAtCapture": false,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 1900000,
+        "deliveryMinor": 1900000,
+        "pickupMinor": 1900000
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": {
+        "url": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/common/products/1103?updatedAt=1784850487",
+        "file": "images/1103.webp",
+        "publicationConfirmed": false
+      }
+    },
+    {
+      "sourceId": 340,
+      "sourceCategoryId": 47,
+      "categorySourceId": null,
+      "sellAlone": false,
+      "name": {
+        "es": "Medallón NOTco",
+        "en": null
+      },
+      "description": {
+        "es": "",
+        "en": null
+      },
+      "position": 56100000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 500000,
+        "deliveryMinor": 0,
+        "pickupMinor": 0
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": null
+    },
+    {
+      "sourceId": 1212,
+      "sourceCategoryId": 47,
+      "categorySourceId": null,
+      "sellAlone": false,
+      "name": {
+        "es": "Extra Medallon - Extra Queso",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 115000000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 450000,
+        "deliveryMinor": 0,
+        "pickupMinor": 0
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": null
+    },
+    {
+      "sourceId": 1336,
+      "sourceCategoryId": 47,
+      "categorySourceId": null,
+      "sellAlone": false,
+      "name": {
+        "es": "Extra Medallon Doble - Extra Queso",
+        "en": null
+      },
+      "description": {
+        "es": null,
+        "en": null
+      },
+      "position": 127300000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 650000,
+        "deliveryMinor": 0,
+        "pickupMinor": 0
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": null
+    },
+    {
+      "sourceId": 339,
+      "sourceCategoryId": 47,
+      "categorySourceId": null,
+      "sellAlone": false,
+      "name": {
+        "es": "Medallón carne 130g",
+        "en": null
+      },
+      "description": {
+        "es": "",
+        "en": null
+      },
+      "position": 55900000,
+      "availableAtCapture": true,
+      "prices": {
+        "currency": "ARS",
+        "baseMinor": 250000,
+        "deliveryMinor": 0,
+        "pickupMinor": 0
+      },
+      "optionGroups": [],
+      "imagePath": null,
+      "sourceImage": null
+    }
+  ],
+  "reviews": {
+    "verificationStatus": "not-verified",
+    "rating": null,
+    "count": null,
+    "items": []
+  },
+  "unresolvedCategorySourceIds": [
+    47
+  ],
+  "limitations": [
+    "Database loading is not implemented: the Phase 3 backend/schema and API-06 importer are pending.",
+    "English translations, missing descriptions, and the unpublished option category are not invented.",
+    "Option surcharges belong to the product group and must not be replaced by the referenced product base price.",
+    "Availability is historical; stock values were not imported as live inventory.",
+    "Image paths remain null pending usage-rights confirmation. Source image references are provenance only, never a rendering fallback.",
+    "DAT-03 Google rating/count/reviews remain unverified; null is not a zero rating or zero reviews."
+  ]
+}

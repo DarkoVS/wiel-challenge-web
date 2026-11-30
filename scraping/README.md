@@ -47,3 +47,8 @@ while the Windows Schannel clients fail. The Python backend plan is unchanged.
 Database seed integration (DAT-04/API-06) and image optimization (DAT-05) remain
 pending. This data is collected solely for the challenge, as required by the
 project specification.
+
+DAT-04 now provides a checked intermediate `output/menu-seed.json`, generated
+offline from the unchanged raw menu. See [SEED-DATA.md](./SEED-DATA.md) for commands,
+the proposed importer contract, and the remaining database/permission blockers.
+No database has been seeded yet.
