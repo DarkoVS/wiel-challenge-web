@@ -37,7 +37,7 @@ _Last updated: 2026-11-29_
 | 0.3 | `AGENTS.md`, `CLAUDE.md`, `PENDING.md`, `LASTCONTEXT.md`, `docs/` | ✅ | ✅ Done |
 | 0.4 | Initial commit on `main`, create `develop` from `main` (local) | ✅ | ✅ Done |
 | 0.5 | Protect `main` and `develop` on GitHub (require a PR, require CI to pass) | 🟡 | 🔄 Partially complete — user reports PRs required and bypass disallowed on both branches of personal fork; required approvals disabled. Required CI checks pending Phase 3 task 3.5. |
-| 0.6 | Set `develop` as the default branch for PRs | 🟡 | ⏳ Pending |
+| 0.6 | Set `develop` as the default branch for PRs | 🟢 | ✅ Done — user confirmed `develop` is the default branch on personal fork |
 | 0.7 | Get missing inputs: Google Maps profile link, Figma file link, bar WhatsApp number | 🔴 | ⏳ Pending |
 | 0.8 | Create a **public repo on the personal GitHub account** and push `main` + `develop` (REPO-01) | ✅ | ✅ Done — public fork `DarkoVS/wiel-challenge-web`; both branches present and tracked locally |
 

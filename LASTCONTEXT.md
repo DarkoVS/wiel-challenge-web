@@ -1,4 +1,3 @@
-
 # LASTCONTEXT — Last Session Summary
 
 > Read with [`AGENTS.md`](./AGENTS.md) and [`PENDING.md`](./PENDING.md) at the start of every session.
@@ -7,11 +6,12 @@
 ## Current state
 
 - **Date:** 2026-11-30
-- **Branch:** `feature/REPO-05-branch-protection-docs`
+- **Branch:** `feature/REPO-02-default-branch-docs`
 - **Phase:** 0 — Project setup & agent config (see [`PENDING.md`](./PENDING.md))
 
-- **REPO-01 complete:** Personal public fork configured. Both `main` and `develop` are present and tracked locally. Pull request merged into the personal fork's `develop` branch.
-- **REPO-05 partially complete (user-reported, not independently verified):** Branch protection requires PRs for `main` and `develop` and disallows bypassing the rules. Required approvals are disabled. Required CI checks remain pending until Phase 3 task 3.5.
+- **REPO-01 complete:** Personal public fork configured. Both `main` and `develop` are present and tracked locally. Pull request merged into `develop`.
+- **REPO-05 partially complete:** Branch protection settings documented and merged into `develop`. Settings are user-reported, not independently verified. Required CI checks remain pending until Phase 3 task 3.5.
+- **Task 0.6 complete:** User confirmed `develop` is the default branch on the personal fork (not independently verified). REPO-02 documentation integration is in progress.
 
 ## What was done in the last session
 
@@ -26,10 +26,22 @@
 ### Task 0.5 — REPO-05
 
 - Documented branch protection settings reported by the user.
+- Pull requests are required for `main` and `develop`, bypassing is disallowed, and required approvals are disabled, according to the user.
 - Required passing CI checks remain pending Phase 3 task 3.5.
+- Documentation conflict resolved.
+- Pull request successfully merged into `develop`.
+- No application code or security settings changed by this documentation task.
+
+### Task 0.6 — REPO-02
+
+- User confirmed `develop` is the default branch on `DarkoVS/wiel-challenge-web`.
+- This configuration is user-reported, not independently verified.
+- Task 0.6 is recorded separately from repository creation and protection.
+- This does not imply that all REPO-02 Gitflow requirements are complete.
+- Local documentation scope and whitespace checks passed.
 - Task commit pushed to the personal fork.
 - Pull request opened; documentation conflict resolution in progress.
-- No application code or security settings changed by this documentation task.
+- No application code or security settings changed.
 
 ### Earlier setup context
 
@@ -63,13 +75,14 @@
 
 ## Next step
 
-1. Complete REPO-05 conflict resolution and review the resulting changes before merging.
-2. Review and integrate REPO-02.
-3. Review and integrate DAT-01.
-4. Synchronize local `develop` with the personal fork after the approved merges.
-5. Continue with the next pending project task according to `PENDING.md`.
+1. Complete REPO-02 conflict resolution and review the resulting changes before merging.
+2. Review and integrate DAT-01.
+3. Synchronize local `develop` with the personal fork after the approved merges.
+4. Continue with the next pending project task according to `PENDING.md`.
 
 ## History
 
 - 2026-11-29 — Phase 0 setup.
-- 2026-11-30 — REPO-01 merged into the personal fork's `develop` branch; REPO-05 conflict resolution started.
+- 2026-11-29 — User confirmed `develop` as the default branch on the personal fork.
+- 2026-11-30 — REPO-01 and REPO-05 documentation merged into the personal fork's `develop` branch.
+- 2026-11-30 — REPO-02 documentation conflict resolution started.
