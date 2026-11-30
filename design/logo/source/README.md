@@ -77,3 +77,7 @@ stay local; do not copy them into `frontend/public/brand/` or upload them.
 
 Review the manifest alongside the local images. This metadata report is not a
 standalone download tool and does not automatically grant permission to use a logo.
+
+LOGO-02 now provides a provisional local trace from this audited working source;
+see [TRACE.md](../TRACE.md). This does not resolve maximum-resolution or usage-rights
+uncertainty and does not change this source-audit evidence.

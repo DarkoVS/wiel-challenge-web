@@ -4,6 +4,7 @@ Add a row for every decision that changes the stack, the workflow, or the scope.
 
 | # | Date | Decision | Reason | Alternatives considered |
 |---|---|---|---|---|
+| 013 | 2026-11-30 | Pin @neplex/vectorizer 0.1.0 in scraping tools for local LOGO-02 VTracer tracing; preserve unsimplified contours | Native Node support avoids requiring Python for this step; numeric shape checks caught loss from spline fitting. Raw artwork stays ignored and polish/SVGO remain separate | Python VTracer/CLI or Potrace; simplified spline output did not meet the small-fixture fidelity check |
 | 012 | 2026-11-30 | Pin sharp 0.35.6 in a private scraping-tools package for local DAT-05 WebP/AVIF variants; keep generated assets ignored | Repeatable resizing/encoding with no upscaling, metadata stripping, and source fingerprints; publication rights are pending | Hand-convert images or add image tooling to the future application dependencies |
 | 011 | 2026-11-29 | Use dependency-free Node.js HTTPS for the DAT-01 collector; retain Python for the backend | Python is not installed locally; Node HTTPS succeeds with certificate verification while Windows Schannel clients fail | Install Python or change TLS settings (neither needed for this task) |
 | 010 | 2026-11-29 | Logo pipeline: download → image-to-SVG (`vtracer` / `potrace`) → AI polish → SVGO | We get a clean vector logo from the low-res images we have | Redraw from scratch |
