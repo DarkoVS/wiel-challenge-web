@@ -53,14 +53,14 @@ _Last updated: 2026-11-30_
 | 1.6 | Extract brand palette | DES-01 | 🔴 | 🔄 Extraction/proposal PR #9 manually merged: 2 logos, 4 Instagram photos, and configured Fudo theme CSS; source metadata and 4 passing numeric tests recorded. Four proposed text pairs pass 4.5:1. Design/brand approval and Phase 2 token export remain pending. No image bytes published. See `design/brand/README.md`. |
 | 1.7 | Download logo images (Instagram, Fudo) at max resolution → `design/logo/source/` | LOGO-01 | 🔴 | 🔄 Source-audit PR #10 manually merged: Fudo WebP 450x441 matches advertised response; Instagram JPEG 150x150 matches DAT-02 fingerprint. Larger Instagram source unavailable to plain HTTPS client (302 unsupportedbrowser). Maximum resolution, exact Instagram logo URL, and publication/adaptation rights remain unconfirmed. See `design/logo/source/README.md`. |
 | 1.8 | Vectorize with image-to-SVG (`vtracer` / `potrace`) → `design/logo/traced/` | LOGO-02 | 🔴 | 🔄 Provisional local VTracer pipeline prepared: cleaned 2x working mask, raw 900x882 SVG with 4 paths, numeric mask overlap 1.0; 5 functional tests pass. Originals/trials preserved; artwork ignored and unapproved. Source-resolution, rights, and visual/design review remain pending. See `design/logo/TRACE.md`. |
-| 1.9 | AI polishes the traced SVG (clean paths, palette, viewBox, type) + SVGO → `design/logo/final/` | LOGO-03, LOGO-04 | 🔴 | 🔄 Partial: pinned SVGO pipeline creates an ignored provisional trace (8,662 bytes, 2 paths; 1.0 silhouette overlap at 16px/512px). Manual noise/curve cleanup and final review remain; palette is unapproved, and source resolution/usage rights are unresolved. See `design/logo/POLISH.md`. |
-| 1.10 | Logo variants: full, icon, mono, light/dark, header, favicon source → `frontend/public/brand/` | LOGO-05…07, GEN-10 | 🔴 | ⏳ Pending |
+| 1.9 | AI polishes the traced SVG (clean paths, palette, viewBox, type) + SVGO → `design/logo/final/` | LOGO-03, LOGO-04 | 🔴 | 🔄 Partial: pinned SVGO pipeline creates an ignored provisional trace (8,662 bytes, 2 paths; 1.0 silhouette overlap at 16px/512px). User review found its visual quality unacceptable; keep it provisional and local. Manual cleanup and final review remain; palette, source resolution, and usage rights are unresolved. See `design/logo/POLISH.md`. |
+| 1.10 | Logo variants: full, icon, mono, light/dark, header, favicon source → `frontend/public/brand/` | LOGO-05…07, GEN-10 | 🔴 | ⛔ Blocked: do not derive variants or public logos from the provisional SVG; wait for an acceptable, approved source and confirmed usage rights. |
 
 ## Phase 2 — Design
 
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
-| 2.1 | Benchmark real bar / restaurant sites (no AI slop) | DES-04 | 🔴 | ⏳ Pending |
+| 2.1 | Benchmark real bar / restaurant sites (no AI slop) | DES-04 | 🔴 | ✅ Done: reviewed three official Buenos Aires bar/restaurant sites and recorded practical content-structure patterns and WIEL recommendations. Visual/mobile behavior and asset rights were not inferred. See `design/site-benchmark.md`. |
 | 2.2 | Write the Figma design brief / prompt | DES-03 | 🔴 | ⏳ Pending |
 | 2.3 | Figma design: mobile, laptop, desktop | DES-02, DES-05 | 🔴 | ⏳ Pending |
 | 2.4 | Export design tokens | DES-06 | 🟡 | ⏳ Pending |
