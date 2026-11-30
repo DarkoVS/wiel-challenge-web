@@ -52,3 +52,8 @@ DAT-04 now provides a checked intermediate `output/menu-seed.json`, generated
 offline from the unchanged raw menu. See [SEED-DATA.md](./SEED-DATA.md) for commands,
 the proposed importer contract, and the remaining database/permission blockers.
 No database has been seeded yet.
+
+DAT-05 provides local WebP/AVIF generation with multiple sizes. See
+[IMAGE-OPTIMIZATION.md](./IMAGE-OPTIMIZATION.md) for dependency installation,
+commands, verified results, and publication restrictions. Generated variants and
+installed tooling dependencies are ignored by Git; no image rights are implied.
