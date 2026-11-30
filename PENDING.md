@@ -61,7 +61,7 @@ _Last updated: 2026-11-30_
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
 | 2.1 | Benchmark real bar / restaurant sites (no AI slop) | DES-04 | 🔴 | ✅ Done: reviewed three official Buenos Aires bar/restaurant sites and recorded practical content-structure patterns and WIEL recommendations. Visual/mobile behavior and asset rights were not inferred. See `design/site-benchmark.md`. |
-| 2.2 | Write the Figma design brief / prompt | DES-03 | 🔴 | ⏳ Pending |
+| 2.2 | Write the Figma design brief / prompt | DES-03 | 🔴 | ✅ Done: ready-to-paste prompt covers customer/admin screens, responsive states, benchmark findings, and unresolved brand/content permissions. No Figma file was created. See `design/figma-brief.md`. |
 | 2.3 | Figma design: mobile, laptop, desktop | DES-02, DES-05 | 🔴 | ⏳ Pending |
 | 2.4 | Export design tokens | DES-06 | 🟡 | ⏳ Pending |
 

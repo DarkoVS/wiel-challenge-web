@@ -5,12 +5,13 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/DES-04-restaurant-site-benchmark`, from synchronized `develop` at `fb1f74b` (PR #12 merge).
+- Branch: `feature/DES-03-figma-design-brief`, from synchronized `develop` at `235a723` (PR #13 merge).
 - Phase: 2 - Design. One task/feature branch at a time; no extra worktrees.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
-- DES-04 benchmark is documented at `design/site-benchmark.md`. It records content/navigation patterns from three official Buenos Aires sites; no reference artwork or assets were copied.
+- DES-04 was manually merged as PR #13. Local `develop` was fast-forwarded and the merged local branch safely deleted.
+- DES-03 prompt is documented at `design/figma-brief.md`; no Figma file was created or modified. It keeps unapproved artwork and unresolved business data as placeholders.
 
 ## Work completed
 
@@ -40,7 +41,7 @@
 
 ## Next step
 
-1. Finish DES-04 documentation checks and make one local task commit. Ask before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
+1. Finish DES-03 documentation checks and make one local task commit. Ask before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
 2. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
 3. Keep work sequential and in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
 4. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
@@ -56,3 +57,5 @@
 - 2026-11-30 - LOGO-03/04 provisional local SVGO pipeline started on `feature/LOGO-03-04-svg-polish-optimization`; final art remains blocked by design/source/rights review.
 - 2026-11-30 - LOGO-03/04 PR #12 manually merged as `fb1f74b`; variants remain blocked by user visual review and unresolved rights.
 - 2026-11-30 - DES-04 website benchmark prepared on `feature/DES-04-restaurant-site-benchmark`.
+- 2026-11-30 - DES-04 `e896abc` / PR #13 -> `235a723`.
+- 2026-11-30 - DES-03 Figma prompt prepared on `feature/DES-03-figma-design-brief`; real Figma work remains a separate task.
