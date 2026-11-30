@@ -10,7 +10,8 @@ node scraping/prepare-seed.mjs
 node --test scraping/prepare-seed.test.mjs
 ```
 
-The first command reads the existing `output/fudo-menu.json` and replaces only
+The first command reads the existing `output/fudo-menu.json` and the user-observed
+Google data in `output/google-business.json`, then replaces only
 `output/menu-seed.json`. It does not request fresh data, download/publish images,
 or connect to a database. Tests run offline and cover money, relationships,
 provenance, option rules, missing values, and reproducibility. Syntax checks:
@@ -36,12 +37,18 @@ provenance, option rules, missing values, and reproducibility. Syntax checks:
   aggregation rules, duplicate groups/choices, invalid prices, and unresolved
   product references fail validation. Group IDs are scoped to each product.
 - `availableAtCapture` is historical; the source stock count is not imported as
-  live inventory. The source capture date and SHA-256 fingerprint are retained.
+  live inventory. The source capture date and SHA-256 text fingerprint are retained.
+  `sha256TextEncoding: utf8-lf` means UTF-8 text with CRLF normalized to LF for
+  hashing, so Windows/Linux checkouts agree without rewriting original files.
 - `imagePath` is always null. `sourceImage` records provenance and unconfirmed
   publication rights only; the importer/UI must never render it as a fallback.
   No image bytes are copied or added to this task.
-- Google data remains `not-verified`, with rating/count null and an empty list
-  of verified reviews. Null must not be displayed as a zero rating/review count.
+- Google aggregate data is now `user-observed`: 4.5/5 and 3,165 reviews, observed
+  by the user on 2026-11-30. Source/method/date and the normalized text fingerprint
+  are retained; no independent agent verification is claimed. Individual review
+  collection and reuse permissions remain pending, with no review text included.
+  Calling the pure converter without Google data still produces null aggregate
+  values; null must not be displayed as a zero rating/review count.
 
 ## Remaining work
 
@@ -56,6 +63,10 @@ place ID `ChIJZ_ea-2C2vJURC01_y1NFJMQ`, so the issue is not simply a missing URL
 The corresponding Google Maps URL redirected to a consent page in the available
 HTTPS environment on 2026-11-30; browsing could not verify rating, count, or reviews.
 No consent/restriction was bypassed, and third-party figures were not substituted.
+The user subsequently supplied a manual Google Maps observation. See
+[GOOGLE-DATA.md](./GOOGLE-DATA.md) for the exact values and outstanding review
+permissions. The earlier automated-access limitation does not invalidate this
+separately attributed user observation.
 
 The local DAT-02 images remain ignored while rights and exact Instagram post URLs
 are pending. Database infrastructure, image optimization, and later phases are

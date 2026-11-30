@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { toMinorUnits, validateMenu } from './fudo-menu.mjs';
 
 const inputUrl = new URL('./output/fudo-menu.json', import.meta.url);
+const googleUrl = new URL('./output/google-business.json', import.meta.url);
 const outputUrl = new URL('./output/menu-seed.json', import.meta.url);
 
 function integer(value, label, minimum = 0) {
@@ -15,6 +16,10 @@ function integer(value, label, minimum = 0) {
 function text(value, label) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing ${label}`);
   return value;
+}
+
+function textFingerprint(bytes) {
+  return crypto.createHash('sha256').update(bytes.toString('utf8').replaceAll('\r\n', '\n')).digest('hex');
 }
 
 function checkedPrice(item, field) {
@@ -58,8 +63,46 @@ function optionGroups(item) {
   });
 }
 
+export function buildGoogleObservation(googleBytes) {
+  const observation = JSON.parse(googleBytes.toString('utf8'));
+  const source = observation.source;
+  const date = source?.observedOn;
+  const timestamp = typeof date === 'string' ? Date.parse(`${date}T00:00:00Z`) : NaN;
+  if (observation.schemaVersion !== 1 || source?.platform !== 'Google Maps' ||
+      source.observationMethod !== 'manual-user-observation' ||
+      source.independentlyVerifiedByAgent !== false || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+      !Number.isFinite(timestamp) || new Date(timestamp).toISOString().slice(0, 10) !== date) {
+    throw new Error('Invalid Google observation provenance/date');
+  }
+  const url = new URL(source.url);
+  if (url.protocol !== 'https:' || url.hostname !== 'maps.app.goo.gl' ||
+      !/^\/[A-Za-z0-9]+$/.test(url.pathname) || url.username || url.password ||
+      url.port || url.search || url.hash) throw new Error('Invalid Google Maps source URL');
+  const aggregate = observation.aggregateRating;
+  if (aggregate?.scale !== 5 || typeof aggregate.value !== 'number' ||
+      !Number.isFinite(aggregate.value) || aggregate.value < 0 || aggregate.value > 5) {
+    throw new Error('Invalid Google rating');
+  }
+  integer(aggregate.reviewCount, 'Google review count');
+  if (observation.reviews?.collectionStatus !== 'pending' ||
+      observation.reviews.reusePermissionStatus !== 'pending' ||
+      !Array.isArray(observation.reviews.items) || observation.reviews.items.length !== 0) {
+    throw new Error('Individual reviews and reuse permissions must remain pending in this observation schema');
+  }
+  return {
+    verificationStatus: 'user-observed',
+    business: text(observation.business, 'Google business name'),
+    rating: aggregate.value, ratingScale: aggregate.scale, count: aggregate.reviewCount,
+    source: {
+      ...source, file: 'google-business.json',
+      sha256: textFingerprint(googleBytes), sha256TextEncoding: 'utf8-lf',
+    },
+    individualReviewStatus: 'pending', reusePermissionStatus: 'pending', items: [],
+  };
+}
+
 // Pure conversion: no requests, database connection, or image reads/writes.
-export function buildSeedData(sourceBytes) {
+export function buildSeedData(sourceBytes, googleBytes = null) {
   const source = JSON.parse(sourceBytes.toString('utf8'));
   if (source.schemaVersion !== 1 || source.sourceUrl !== 'https://menu.fu.do/holandeserrante' ||
       !Number.isFinite(Date.parse(source.capturedAt))) {
@@ -118,11 +161,13 @@ export function buildSeedData(sourceBytes) {
     schemaVersion: 1,
     source: {
       file: 'fudo-menu.json', url: source.sourceUrl, capturedAt: source.capturedAt,
-      sha256: crypto.createHash('sha256').update(sourceBytes).digest('hex'),
+      sha256: textFingerprint(sourceBytes), sha256TextEncoding: 'utf8-lf',
     },
     restaurant: { name: text(source.restaurant.name, 'restaurant name'), currency: 'ARS', countryCode: 'ar' },
     categories, products,
-    reviews: { verificationStatus: 'not-verified', rating: null, count: null, items: [] },
+    reviews: googleBytes === null
+      ? { verificationStatus: 'not-verified', rating: null, count: null, items: [] }
+      : buildGoogleObservation(googleBytes),
     unresolvedCategorySourceIds: [...new Set(products.filter((item) => item.categorySourceId === null).map((item) => item.sourceCategoryId))],
     limitations: [
       'Database loading is not implemented: the Phase 3 backend/schema and API-06 importer are pending.',
@@ -130,14 +175,16 @@ export function buildSeedData(sourceBytes) {
       'Option surcharges belong to the product group and must not be replaced by the referenced product base price.',
       'Availability is historical; stock values were not imported as live inventory.',
       'Image paths remain null pending usage-rights confirmation. Source image references are provenance only, never a rendering fallback.',
-      'DAT-03 Google rating/count/reviews remain unverified; null is not a zero rating or zero reviews.',
+      googleBytes === null
+        ? 'DAT-03 Google aggregate data was not supplied; null is not a zero rating or zero reviews.'
+        : 'Google aggregate data is a dated manual observation by the user, not an independent agent verification or a live value. Individual reviews and reuse permissions remain pending.',
     ],
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const seed = buildSeedData(await readFile(inputUrl));
+    const seed = buildSeedData(await readFile(inputUrl), await readFile(googleUrl));
     await writeFile(outputUrl, `${JSON.stringify(seed, null, 2)}\n`);
     console.log(`Prepared ${seed.categories.length} categories and ${seed.products.length} product/option records; no database or images changed.`);
   } catch (error) {

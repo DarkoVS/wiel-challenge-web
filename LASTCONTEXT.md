@@ -1,4 +1,4 @@
-# LASTCONTEXT ? Last Session Summary
+# LASTCONTEXT - Last Session Summary
 
 > Read with AGENTS.md and PENDING.md at the start of every session.
 > Update before every task commit; earlier states remain in Git history.
@@ -6,60 +6,51 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/DAT-04-seed-data`, created from synchronized `develop` at `d69cfe031f03d85a59d013aad7eaac5ed657a525`.
-- Phase: 1 ? Research & Data. One task and feature branch at a time; no extra worktrees.
-- REPO-01 and task 0.6 are complete. REPO-05 still awaits required CI checks in Phase 3.
-- DAT-01 is merged. DAT-02 metadata/tooling PR #5 was merged manually by the user; image rights and exact post URLs remain unresolved.
-- DAT-03 is blocked by inability to verify Google data through the available sources, not merely by a missing profile URL.
-- DAT-04 JSON preparation is implemented; full database loading remains pending Phase 3/API-06.
+- Branch: `feature/DAT-03-google-observation`, created from synchronized `develop` at `4294c6d04c39274cd33bff3414711a5d1fa6b039`.
+- Phase: 1 - Research & Data. One task and feature branch at a time; no extra worktrees.
+- DAT-01 and the DAT-02 metadata/tooling are merged. DAT-02 image publication/adaptation rights and exact post URLs remain pending.
+- DAT-04 seed JSON preparation PR #6 is merged; database loading still awaits Phase 3/API-06.
+- DAT-03 aggregate rating/count are recorded from the user's manual observation. Individual reviews and reuse permissions remain pending; full DAT-03 is not complete.
 
 ## Work completed
 
-### DAT-02 merge verification and safe local cleanup
+### DAT-04 synchronization and local branch cleanup
 
-- GitHub confirmed PR #5 merged into `DarkoVS/wiel-challenge-web:develop` as `d69cfe0` and included DAT-02 commit `22ca1cb`.
-- Fetched origin, switched to develop, and fast-forwarded it to origin/develop. No PR was merged by the agent and no merge commit was created locally.
-- Verified DAT-02 ancestry, then deleted the merged local feature branch with Git's non-force deletion.
-- The remote DAT-02 branch still exists; no remote deletion/push was performed without approval.
-- Recorded and rechecked SHA-256 fingerprints for four Instagram photos, the profile logo, and the earlier local Fudo logo download. All six image files remained unchanged and ignored by Git.
-- Original backups in sibling `PHASE-1-local-20261130/backup/` and earlier DAT-01 separation backups were preserved.
+- GitHub confirmed the user's manual merge of PR #6 into `DarkoVS/wiel-challenge-web:develop` as `4294c6d`, including task commit `35a41f3`.
+- Fetched origin, switched to develop, and fast-forwarded to origin/develop without creating a merge commit or merging a PR.
+- Verified ancestry and deleted the merged local DAT-04 branch with non-force deletion. Remote feature branches were not deleted/pushed without approval.
+- Rechecked fingerprints for all six local image files. They remain unchanged and ignored by Git. All earlier backup folders were preserved.
+- Created only `feature/DAT-03-google-observation` from the updated develop branch; no new worktree.
 
-### DAT-03 source check
+### DAT-03 user-observed Google aggregate data
 
-- Earlier public Fudo account research supplied Google place ID `ChIJZ_ea-2C2vJURC01_y1NFJMQ` for the bar at Pedro Ignacio Rivera 4700, Buenos Aires.
-- The normal Google Maps URL redirected to a consent page during the HTTPS check; the browsing tool also could not verify the listing.
-- No consent/access restriction was bypassed. No rating, count, or review text was invented or taken from conflicting third-party figures.
-- Requested accessible primary evidence from the user and continued the independent next task. No DAT-03 feature branch was created.
-
-### DAT-04 seed-data preparation
-
-- Created only `feature/DAT-04-seed-data` from synchronized develop.
-- Added `scraping/prepare-seed.mjs`, seven short offline tests, `scraping/output/menu-seed.json`, and `scraping/SEED-DATA.md`.
-- Reads existing raw JSON without networking, image processing, or database access; regenerates only the intermediate seed JSON.
-- Preserves five categories, all 34 source product identities (30 standalone items and four options), Spanish text, selection rules, and source provenance/fingerprint.
-- Keeps exact integer-centavo base/delivery/pickup prices and group-specific surcharges. Zero-priced burger choices are not replaced by their standalone base prices.
-- Unknown category 47 stays unresolved for option-only records. Missing English translations and descriptions are not invented. Historical stock is not imported as live inventory.
-- Image paths remain null; image source references are provenance only and must never be a rendering fallback without confirmed rights. Google rating/count/reviews remain explicitly unverified.
-- Validation: seven DAT-04 tests passed; both JavaScript syntax checks passed. Final seven-file scope, raw-source/asset integrity, backup integrity, credential-pattern, and whitespace checks passed before the local task commit. No lint/type-check toolchain or CI exists yet; database integration has not been tested.
-- Python and Docker are not installed in this environment. The planned Python/FastAPI/Postgres backend is unchanged; this task does not build or claim a database importer.
+- The user supplied the business name, Maps URL, rating 4.5/5, review count 3,165, observation date 2026-11-30, and source method: manually observed on Google Maps by the user.
+- Saved these exact facts in `scraping/output/google-business.json`, retaining manual-user provenance and `independentlyVerifiedByAgent: false`.
+- Updated the README Maps reference and added `scraping/GOOGLE-DATA.md` explaining the evidence and remaining review/permission blockers.
+- Integrated the aggregate values into `menu-seed.json`. Individual review entries remain empty, with collection and reuse permission explicitly pending. Empty entries do not mean the business has zero reviews.
+- Added validation for rating/count types and ranges, real calendar dates, source URL/provenance, and unsupported review text/permission claims. The CLI reads local files only; no Google requests, database access, or image publication.
+- The pure converter still returns unverified/null aggregate values if no observation is supplied. Existing category/product prices, option choices, and image gates remain unchanged.
+- Found and fixed text-fingerprint portability across Windows/Linux line endings. Hashing normalizes CRLF to LF only in memory and labels the fingerprint encoding as `utf8-lf`; original data files are not rewritten.
+- Validation: 12 short functional tests passed, including unchanged menu data and cross-platform line endings; both JavaScript syntax checks passed. Final nine-file scope, source/asset/backup integrity, credential-pattern, and whitespace checks passed before committing. No lint/type-check toolchain or CI exists yet.
 
 ## Blockers and missing inputs
 
-- DAT-02: exact source URLs for four Instagram posts and permission evidence for public redistribution/adaptation of photos/logo.
-- DAT-03: accessible primary Google rating, count, and review evidence; a place ID alone does not verify those values.
-- DAT-04/API-06: Phase 3 database schema, backend, importer, and real Postgres import tests.
-- Figma link, confirmed checkout WhatsApp number, and confirmed demo admin credentials remain pending for their respective tasks.
-- Required CI branch checks remain pending Phase 3. No project deployment is authorized.
+- DAT-02: four exact Instagram post URLs and evidence of photo/logo publication/adaptation rights. Originals remain local and ignored.
+- DAT-03: individual Google reviews, their source/attribution details, and reuse permission evidence. Do not invent review text/authors/dates or mark the task fully done.
+- DAT-04/API-06: Phase 3 database schema, Python backend/importer, and real Postgres import checks. No database has been seeded.
+- Required CI branch checks, Figma link, confirmed checkout WhatsApp number, and confirmed demo admin credentials remain pending for their respective tasks.
+- Python and Docker are not installed locally; the planned Python/FastAPI/Postgres backend is unchanged.
 
 ## Next step
 
-1. Review and record DAT-04 as one local task commit. Ask for explicit approval before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
-2. The user merges PRs manually. Do not merge a PR, deploy, or publish image assets with unconfirmed rights.
-3. Do not start another task/branch while this task's review is pending. Continue in English and keep technical explanations simple.
+1. Review and record DAT-03 as one local task commit. Ask for explicit approval before pushing or opening its PR to `DarkoVS/wiel-challenge-web:develop`.
+2. The user performs all PR merges manually. Do not merge a PR, deploy, or publish images with unconfirmed rights.
+3. Keep work sequential and in English. Do not start another branch/task while DAT-03 review is pending.
 
 ## History
 
-- 2026-11-29 ? Initial repository/project rules and DAT-01 Fudo collection (5 categories, 34 product/option records, 30 images).
-- 2026-11-30 ? Repository setup PRs #1?#3 and DAT-01 PR #4 manually merged; earlier branches/worktrees cleaned up.
-- 2026-11-30 ? DAT-02 original images collected locally; metadata audit committed as `22ca1cb` and PR #5 manually merged.
-- 2026-11-30 ? Develop synchronized, local DAT-02 branch safely removed, six local image assets preserved; DAT-04 JSON preparation completed with DAT-03 blocker documented.
+- 2026-11-29 - Initial project setup and DAT-01 Fudo collection: five categories, 34 product/option records, 30 images.
+- 2026-11-30 - Repository setup PRs #1-#3 and DAT-01 PR #4 manually merged; earlier branches/worktrees cleaned up.
+- 2026-11-30 - DAT-02 audit committed as `22ca1cb`; PR #5 manually merged as `d69cfe0`. Metadata is public; local photos/logo rights remain unconfirmed.
+- 2026-11-30 - DAT-04 JSON preparation committed as `35a41f3`; PR #6 manually merged as `4294c6d`. All local image assets preserved.
+- 2026-11-30 - DAT-03 resumed with the user's dated Google aggregate observation; individual reviews and reuse permissions remain pending.
