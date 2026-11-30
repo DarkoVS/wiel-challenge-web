@@ -36,7 +36,7 @@ Phase 3 may proceed in parallel with unresolved Phase 1 tasks. Existing task-lev
 |---|---|---|---|
 | 0.1 | Clone repo and connect remote | ✅ | ✅ Done |
 | 0.2 | README with stack, requirements, and phases | ✅ | ✅ Done |
-| 0.3 | `AGENTS.md`, `CLAUDE.md`, `PENDING.md`, `LASTCONTEXT.md`, `docs/` | ✅ | ✅ Done |
+| 0.3 | `AGENTS.md`, `CLAUDE.md`, `PENDING.md`, `LASTCONTEXT.md`, `docs/` | ✅ | ✅ Done — `AGENTS.md` includes the permanent learning-first development workflow. |
 | 0.4 | Initial commit on `main`, create `develop` from `main` (local) | ✅ | ✅ Done |
 | 0.5 | Protect `main` and `develop` on GitHub (require a PR, require CI to pass) | 🟡 | 🔄 Partially complete — user reports PRs required and bypass disallowed on both branches of personal fork; required approvals disabled. Required CI checks pending Phase 3 task 3.5. |
 | 0.6 | Set `develop` as the default branch for PRs | 🟢 | ✅ Done — user confirmed `develop` is the default branch on personal fork |

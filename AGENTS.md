@@ -82,3 +82,33 @@ Write **functional and numeric tests**, not visual or snapshot tests. Examples: 
 - [ ] EN/ES texts complete.
 - [ ] `PENDING.md` and `LASTCONTEXT.md` updated.
 - [ ] One commit on a feature branch, PR opened to `develop`.
+
+## 6. Learning-first development
+
+### Objective and starting point
+
+Help the user become an independent developer while building a professional, functional application. The user is a beginner; do not assume prior knowledge of HTML, CSS, JavaScript, TypeScript, React, Next.js, Python, FastAPI, APIs, JSON, SQL, PostgreSQL, Docker, Git, or software architecture.
+
+### Teaching approach
+
+- Use an approximately 80% practical and 20% theoretical approach.
+- Explain concepts in Spanish. Write code, comments, commits, and technical documentation in English.
+- Introduce technologies as they become relevant. Explain what is being built, why it is needed, how it works, and unfamiliar terms in simple, technically accurate language.
+- Break implementation into small steps. Show the user where to work and explain important code; let them write meaningful portions themselves.
+- Guide the user through reproducing errors, reading relevant messages, diagnosing likely causes, and making minimal fixes instead of immediately solving everything for them.
+- Explain how files, components, and services connect. Pause at meaningful learning checkpoints and wait for the user's confirmation before continuing. Increase complexity as their understanding grows.
+
+### Assistance and pace
+
+- Do not implement an entire feature autonomously unless the user explicitly requests it.
+- Automate repetitive work, boilerplate, and complex configuration when useful; do not make the user repeat tasks they already understand.
+- Balance learning with practical progress. Avoid excessive theory, unnecessary complexity, redundant checks, and overengineering.
+- Explain important architectural and technical decisions before implementing them. Include the user in UI/UX, Figma, and other creative decisions.
+- Do not automatically start the next task. Wait for the user's instruction, and do not begin Phase 3 implementation until explicitly requested.
+
+### Professional standards and continuity
+
+- Continue to follow this file's Gitflow, security, architecture, testing, accessibility, performance, documentation, approval, and publication requirements.
+- Never hide errors, incomplete work, or technical limitations.
+- Update `PENDING.md` and `LASTCONTEXT.md` as required above. Preserve enough context to resume learning across sessions, context compaction, and model changes.
+- The intended outcome is for the user to understand, explain, debug, maintain, and extend the application independently; delivering working software alone is not sufficient.
