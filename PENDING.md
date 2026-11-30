@@ -15,7 +15,7 @@ _Last updated: 2026-11-29_
 | # | Phase | Priority | Status | Depends on |
 |---|---|---|---|---|
 | 0 | Project setup & agent config | ✅ | 🔄 In progress | — |
-| 1 | Research & Data (scraping) | 🔴 | ⏳ Pending | 0 |
+| 1 | Research & Data (scraping) | 🔴 | 🔄 In progress | 0 |
 | 2 | Design (Figma) | 🔴 | ⏳ Pending | 1 |
 | 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | ⏳ Pending | 0, 1 |
 | 4 | Landing (home) | 🔴 | ⏳ Pending | 2, 3 |
@@ -45,10 +45,10 @@ _Last updated: 2026-11-29_
 
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
-| 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | ⏳ Pending |
+| 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | 🔄 Collected and locally verified: 5 categories, 30 standalone items, 4 options, 30 images. Six tests pass; PR pending. See `scraping/README.md`. |
 | 1.2 | Collect logo + extra images from Instagram | DAT-02 | 🔴 | ⏳ Pending |
 | 1.3 | Get real Google rating, review count, and reviews | DAT-03 | 🔴 | ⏳ Pending |
-| 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | ⏳ Pending |
+| 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | 🔄 Fudo menu JSON saved; remaining sources and DB seed integration pending |
 | 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | ⏳ Pending |
 | 1.6 | Extract brand palette | DES-01 | 🔴 | ⏳ Pending |
 | 1.7 | Download logo images (Instagram, Fudo) at max resolution → `design/logo/source/` | LOGO-01 | 🔴 | ⏳ Pending |
