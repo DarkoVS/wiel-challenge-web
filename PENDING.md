@@ -39,7 +39,7 @@ _Last updated: 2026-11-29_
 | 0.5 | Protect `main` and `develop` on GitHub (require a PR, require CI to pass) | 🟡 | ⏳ Pending |
 | 0.6 | Set `develop` as the default branch for PRs | 🟡 | ⏳ Pending |
 | 0.7 | Get missing inputs: Google Maps profile link, Figma file link, bar WhatsApp number | 🔴 | ⏳ Pending |
-| 0.8 | Create a **public repo on the personal GitHub account** and push `main` + `develop` (REPO-01) | 🔴 | ⏳ Pending — waiting for user |
+| 0.8 | Create a **public repo on the personal GitHub account** and push `main` + `develop` (REPO-01) | ✅ | ✅ Done — public fork `DarkoVS/wiel-challenge-web`; both branches present and tracked locally |
 
 ## Phase 1 — Research & Data
 
