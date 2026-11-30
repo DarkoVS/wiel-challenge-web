@@ -5,15 +5,16 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/LOGO-02-local-vector-trace`, from synchronized `develop` at `eeafff9717e89057476da199c1b2374025939b7d`.
+- Branch: `feature/LOGO-03-04-svg-polish-optimization`, from synchronized `develop` at `24b3012` (PR #11 merge).
 - Phase: 1 - Research & Data. One task/feature branch at a time; no extra worktrees.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
-- LOGO-02 tooling and provisional local raw trace are prepared; no artwork is approved/published or ready for final production use.
+- LOGO-02 was manually merged as PR #11. Local `develop` was fast-forwarded and the merged local feature branch was safely deleted; ignored assets were preserved.
+- LOGO-03/04 is partially implemented on the current feature branch. SVGO 4.1.0 creates an ignored provisional SVG; no artwork is approved/published or ready for production.
 
 ## Work completed
 
-- Verified PR #10 merged as `eeafff9`, including commit `770388f`. Fetched origin, fast-forwarded develop, verified ancestry, and non-force deleted only the merged local LOGO-01 branch. No agent PR merge or remote branch deletion.
-- Checked all 36 originals and 144 existing derivatives before work; preserved earlier backups and created only the current LOGO-02 branch.
+- Verified PR #11 merged as `24b3012`, including LOGO-02 commit `37b452e`. Fetched origin, fast-forwarded develop, verified ancestry, and safely deleted only the merged local LOGO-02 branch. No agent PR merge or remote branch deletion.
+- During LOGO-02, checked all 36 originals and 144 existing derivatives; preserved earlier backups. The current LOGO-03/04 branch was created from synchronized develop.
 - Added pinned `@neplex/vectorizer` 0.1.0 to private scraping tools, with install scripts disabled. The existing sharp dependency handles preparation/rendering. npm audit reported no known vulnerabilities at installation.
 - Added `scraping/trace-logo.mjs`, five functional/numeric tests, package commands, tracing documentation, and a Git exclusion for `design/logo/traced/`.
 - The source fingerprint must match the LOGO-01 audit. Green foreground is segmented from the dark background, then a binary working mask is upscaled 2x (capped at 2048px). This does not recover source detail.
@@ -22,12 +23,15 @@
 - Selected local output: `design/logo/traced/fudo-traced-raw.svg`, 900x882, four paths, 29,032 bytes. Ink-mask intersection/union is 1.0 against the prepared mask. This does not establish visual/design acceptance against the original.
 - Prepared PNG, raw SVG, and detailed manifest are local/ignored. The generated-SVG check rejects raster/script/reference content for this tool's output; it is not a general-purpose upload sanitizer.
 - All five LOGO-02 functional tests and both syntax checks passed. Current/trial output hashes, all 36 original fingerprints, ignored artifacts, official-registry dependency-lock integrity, ten-file tooling/documentation scope, and whitespace checks passed. No project lint/type-check toolchain or CI exists yet.
+- Added pinned SVGO 4.1.0 as a dev dependency, a fingerprint-checked local optimization pipeline, three functional/numeric tests, and `design/logo/POLISH.md`. The real trace shrank from 29,032 to 8,662 bytes and four to two paths. Silhouette intersection-over-union is 1.0 at 16px and 512px; manual inspection still shows trace artifacts at 512px.
+- Candidate SVG, manifest, and size previews are ignored in `design/logo/final/`. The proposed palette was not applied; no text or new geometry was invented. LOGO-03/04 remains partial pending visual cleanup/approval, palette/design review, maximum-resolution evidence, and usage rights.
 
 ## Remaining blockers
 
 - LOGO-01: higher-resolution/owner source evidence, exact Instagram logo image/post URLs, and publication/adaptation rights remain unresolved.
-- LOGO-02: raw trace still needs manual visual/design review; matching the binary mask is not proof of perfect source segmentation or official logo quality.
-- LOGO-03/04 and LOGO-05/06/07: polish, required SVGO, variants, public copying, and side-by-side final review remain separate tasks.
+- LOGO-02: raw trace still needs manual visual/design review; mask agreement is not proof of official logo quality.
+- LOGO-03/04: clean remaining trace artifacts, obtain palette/design approval, determine viewBox/lettering, then visually review the final candidate. Keep all outputs local until rights are confirmed.
+- LOGO-05/06/07: variants and public copying remain separate tasks and depend on an approved final logo.
 - DAT-02/DAT-05: photo post URLs and usage-rights evidence remain pending. Original/unapproved derived image bytes stay local and ignored; seed image paths remain null.
 - DAT-03: user-observed 4.5/5 and 3,165 reviews (2026-11-30) recorded; individual reviews, attribution, and reuse permissions pending.
 - DAT-04/API-06: actual database importer/schema/Postgres checks await Phase 3. No database seeded.
@@ -35,7 +39,7 @@
 
 ## Next step
 
-1. Record one local LOGO-02 tooling/documentation commit after final checks. Ask before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
+1. Make one local LOGO-03/04 task commit after final checks. Ask before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
 2. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
 3. Keep work sequential and in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
 4. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
@@ -47,4 +51,5 @@
 - 2026-11-30 - DAT-02 `22ca1cb` / PR #5 -> `d69cfe0`; DAT-04 `35a41f3` / PR #6 -> `4294c6d`.
 - 2026-11-30 - DAT-03 `88998ad` / PR #7 -> `6128c4e`; DAT-05 `43efecf` / PR #8 -> `7a9924c`.
 - 2026-11-30 - DES-01 `2dd1a87` / PR #9 -> `273d719`; LOGO-01 `770388f` / PR #10 -> `eeafff9`.
-- 2026-11-30 - LOGO-02 raw tracing prepared locally; source/rights/design blockers retained.
+- 2026-11-30 - LOGO-02 `37b452e` / PR #11 -> `24b3012`.
+- 2026-11-30 - LOGO-03/04 provisional local SVGO pipeline started on `feature/LOGO-03-04-svg-polish-optimization`; final art remains blocked by design/source/rights review.

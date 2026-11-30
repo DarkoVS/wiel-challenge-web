@@ -12,6 +12,7 @@
 
 # LOGO-02 research traces contain unapproved derived artwork.
 /design/logo/traced/
+/design/logo/final/
 
 # Personal study records must not enter the public repository.
 LEARNING_LOG.md

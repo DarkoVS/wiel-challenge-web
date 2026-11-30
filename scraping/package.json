@@ -15,10 +15,16 @@
     "check:palette": "node --check extract-palette.mjs && node --check extract-palette.test.mjs",
     "trace:logo": "node trace-logo.mjs",
     "test:logo": "node --test trace-logo.test.mjs",
-    "check:logo": "node --check trace-logo.mjs && node --check trace-logo.test.mjs"
+    "check:logo": "node --check trace-logo.mjs && node --check trace-logo.test.mjs",
+    "polish:logo": "node polish-logo.mjs",
+    "test:logo-polish": "node --test polish-logo.test.mjs",
+    "check:logo-polish": "node --check polish-logo.mjs && node --check polish-logo.test.mjs"
   },
   "dependencies": {
     "@neplex/vectorizer": "0.1.0",
     "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "svgo": "4.1.0"
   }
 }
