@@ -6,7 +6,7 @@
 **Legend:** 🔴 blocking / urgent · 🟡 next · 🟢 later · ⚪ backlog · ✅ done
 **Status:** ✅ Done · 🔄 In progress · ⏳ Pending · ⛔ Blocked
 
-_Last updated: 2026-11-29_
+_Last updated: 2026-11-30_
 
 ---
 
@@ -45,8 +45,8 @@ _Last updated: 2026-11-29_
 
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
-| 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | 🔄 Collected and locally verified: 5 categories, 30 standalone items, 4 options, 30 images. Six tests pass; PR pending. See `scraping/README.md`. |
-| 1.2 | Collect logo + extra images from Instagram | DAT-02 | 🔴 | ⏳ Pending |
+| 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | ✅ Done — 5 categories, 30 standalone items, 4 options, 30 images. Six tests passed. PR merged into develop. |
+| 1.2 | Collect logo + extra images from Instagram | DAT-02 | 🔴 | 🔄 Local collection/verification complete: 4 photos + 150x150 logo; provenance manifest and 3 offline checks prepared. Full completion blocked by missing exact post URLs and unconfirmed publication/adaptation rights. Images ignored by Git; metadata-only PR requires user approval. |
 | 1.3 | Get real Google rating, review count, and reviews | DAT-03 | 🔴 | ⏳ Pending |
 | 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | 🔄 Fudo menu JSON saved; remaining sources and DB seed integration pending |
 | 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | ⏳ Pending |

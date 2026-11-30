@@ -1,0 +1,10 @@
+# Local research assets: publication/adaptation rights have not been confirmed.
+/scraping/output/instagram/*
+!/scraping/output/instagram/README.md
+!/scraping/output/instagram/manifest.json
+/design/logo/source/*
+!/design/logo/source/README.md
+!/design/logo/source/manifest.json
+
+# Personal study records must not enter the public repository.
+LEARNING_LOG.md

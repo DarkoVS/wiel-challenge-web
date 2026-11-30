@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "verification": "JPEG start/end markers, frame dimensions, and file hashes checked. This script does not decode image pixels or verify usage rights.",
+  "publicationAllowed": false,
+  "assets": [
+    {
+      "file": "scraping/output/instagram/dj.jpg",
+      "width": 1440,
+      "height": 1919,
+      "bytes": 542367,
+      "sha256": "35b6b26c51fd96f852c22485ee1c9be13a8e14ef639cde5449aa7af2bef47fa8",
+      "sourceProfile": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourcePrecision": "profile-only; exact post URL missing",
+      "collectionDate": "2026-11-30",
+      "usageRights": {
+        "publicationConfirmed": false,
+        "adaptationConfirmed": false,
+        "evidence": null
+      }
+    },
+    {
+      "file": "scraping/output/instagram/draft-beer.jpg",
+      "width": 1440,
+      "height": 1920,
+      "bytes": 159791,
+      "sha256": "2ca009e491c2c450ef5a8172d7243e8c48efc66bfa3c52169bbfa99ff7a9853d",
+      "sourceProfile": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourcePrecision": "profile-only; exact post URL missing",
+      "collectionDate": "2026-11-30",
+      "usageRights": {
+        "publicationConfirmed": false,
+        "adaptationConfirmed": false,
+        "evidence": null
+      }
+    },
+    {
+      "file": "scraping/output/instagram/outside-group.jpg",
+      "width": 1440,
+      "height": 1919,
+      "bytes": 263251,
+      "sha256": "9f82b2bfcbd4f35bc1c58002539fc0a49018b7f6a0c6dad83980e99f4c3ff289",
+      "sourceProfile": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourcePrecision": "profile-only; exact post URL missing",
+      "collectionDate": "2026-11-30",
+      "usageRights": {
+        "publicationConfirmed": false,
+        "adaptationConfirmed": false,
+        "evidence": null
+      }
+    },
+    {
+      "file": "scraping/output/instagram/terrace-2.jpg",
+      "width": 1440,
+      "height": 1919,
+      "bytes": 930821,
+      "sha256": "23aa019f6c56066e0e3b5fe31fbd79b4a53c481482282aeb23200925598c6978",
+      "sourceProfile": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourcePrecision": "profile-only; exact post URL missing",
+      "collectionDate": "2026-11-30",
+      "usageRights": {
+        "publicationConfirmed": false,
+        "adaptationConfirmed": false,
+        "evidence": null
+      }
+    },
+    {
+      "file": "design/logo/source/instagram-logo-150x150.jpg",
+      "width": 150,
+      "height": 150,
+      "bytes": 3198,
+      "sha256": "90fead8a06d7b41c81769819fe279bdf6c84fbb0b3f5169b1696f3a27063e623",
+      "sourceProfile": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourcePrecision": "profile-picture",
+      "collectionDate": "2026-11-30",
+      "usageRights": {
+        "publicationConfirmed": false,
+        "adaptationConfirmed": false,
+        "evidence": null
+      }
+    }
+  ]
+}
