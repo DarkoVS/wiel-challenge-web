@@ -17,7 +17,7 @@ _Last updated: 2026-11-30_
 | 0 | Project setup & agent config | ✅ | 🔄 In progress | — |
 | 1 | Research & Data (scraping) | 🔴 | 🔄 In progress | 0 |
 | 2 | Design (Figma) | 🔴 | ⏳ Pending | 1 |
-| 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | ⏳ Pending | 0, 1 |
+| 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | ⏳ Pending | 0 |
 | 4 | Landing (home) | 🔴 | ⏳ Pending | 2, 3 |
 | 5 | Menu, Search & Cart | 🔴 | ⏳ Pending | 3, 4 |
 | 6 | Admin, Content Editor & Social | 🔴 | ⏳ Pending | 3, 4 |
@@ -25,6 +25,8 @@ _Last updated: 2026-11-30_
 | 8 | Polish (motion, a11y, performance) | 🟡 | ⏳ Pending | 4–7 |
 | 9 | Release, Deploy & QA | 🔴 | ⏳ Pending | 8 |
 | 10 | MCP server (nice-to-have) | 🟢 | ⏳ Pending | 9 |
+
+Phase 3 may proceed in parallel with unresolved Phase 1 tasks. Existing task-level blockers, asset rights, and publication restrictions remain in force; any Phase 3 task requiring blocked data or assets must wait for them.
 
 ---
 

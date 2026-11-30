@@ -5,8 +5,9 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/DES-03-figma-design-brief`, from synchronized `develop` at `235a723` (PR #13 merge).
-- Phase: 2 - Design. One task/feature branch at a time; no extra worktrees.
+- Branch: `docs/phase3-parallel-phase1`, created from synchronized `develop` after PR #14 merged.
+- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. The user wants to implement task 3.1 interactively; do not begin until instructed.
+- Current change: documentation updates to `PENDING.md` and `README.md` clarify that Phase 3 depends on Phase 0, not completion of Phase 1.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -41,10 +42,11 @@
 
 ## Next step
 
-1. Finish DES-03 documentation checks and make one local task commit. Ask before pushing or opening a PR to `DarkoVS/wiel-challenge-web:develop`.
-2. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
-3. Keep work sequential and in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
-4. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
+1. Complete review and PR for the Phase 3 parallel-workflow documentation change; wait for the user to merge manually.
+2. Do not start Phase 3 task 3.1 until the user asks to work interactively.
+3. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
+4. Keep work sequential and in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
+5. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
 
 ## History
 
@@ -59,3 +61,4 @@
 - 2026-11-30 - DES-04 website benchmark prepared on `feature/DES-04-restaurant-site-benchmark`.
 - 2026-11-30 - DES-04 `e896abc` / PR #13 -> `235a723`.
 - 2026-11-30 - DES-03 Figma prompt prepared on `feature/DES-03-figma-design-brief`; real Figma work remains a separate task.
+- 2026-11-30 - Phase 3 dependency documentation updated to allow work in parallel with unresolved Phase 1 tasks; Phase 1 blockers and asset publication restrictions remain in force. Phase 3 implementation has not started.

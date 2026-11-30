@@ -433,7 +433,7 @@ Details: [`docs/testing.md`](./docs/testing.md).
 | 0 | 🔴 Repo & Agent Setup | REPO-01…05, AI-01…04 | — | 🔄 In progress |
 | 1 | 🔴 Research & Data | DAT-01…05, LOGO-01…07, DES-01 | — | ⏳ Pending |
 | 2 | 🔴 Design | DES-02…06 | 1 | ⏳ Pending |
-| 3 | 🔴 Foundations | Repo structure, GEN-01, GEN-02, GEN-09/10, API-01…06, DEP-04, DEP-05, TEST-01, TEST-02, TEST-08, TEST-14, DOCK-01…05, ERR-01…03, ERR-08, RATE-01…04, WRK-01, WRK-03…06 | 0, 1 | ⏳ Pending |
+| 3 | 🔴 Foundations | Repo structure, GEN-01, GEN-02, GEN-09/10, API-01…06, DEP-04, DEP-05, TEST-01, TEST-02, TEST-08, TEST-14, DOCK-01…05, ERR-01…03, ERR-08, RATE-01…04, WRK-01, WRK-03…06 | 0 | ⏳ Pending |
 | 4 | 🔴 Landing | HDR-01…06, PROMO-01…06, HOME-01…06, FTR-01…02, FLT-01…04, GEN-11 | 2, 3 | ⏳ Pending |
 | 5 | 🔴 Menu, Search & Cart | MENU-01…06, SRCH-01…06, CART-01…10, IDEM-01…07, WRK-02, ERR-04…07 | 3, 4 | ⏳ Pending |
 | 6 | 🔴 Admin, Content Editor & Social | ADM-01…18, SOC-01…07, API-09…10 | 3, 4 | ⏳ Pending |
