@@ -10,5 +10,8 @@
 /scraping/output/optimized/
 /scraping/node_modules/
 
+# LOGO-02 research traces contain unapproved derived artwork.
+/design/logo/traced/
+
 # Personal study records must not enter the public repository.
 LEARNING_LOG.md
