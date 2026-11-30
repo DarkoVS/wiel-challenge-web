@@ -5,9 +5,9 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/AI-01-learning-first-workflow`, created from synchronized `develop` at PR #15 merge `dcea110`.
+- Branch: `feature/AI-01-english-only-communication`, created from synchronized `develop` at PR #16 merge `0ebcf05`.
 - Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. The user wants to implement task 3.1 interactively; do not begin until explicitly instructed.
-- Current change: add the user's permanent learning-first development workflow to `AGENTS.md`; Phase 3 implementation has not started.
+- Current change: correct the learning-first workflow in `AGENTS.md` to require English for all communication and deliverables; Phase 3 implementation has not started.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -42,10 +42,10 @@
 
 ## Next step
 
-1. Ask the user before pushing or opening a PR for the completed AI-01 learning-first workflow documentation task.
+1. Review the AI-01 English-only correction, then ask the user before pushing or opening its PR.
 2. Do not start Phase 3 task 3.1 until the user explicitly asks to work interactively.
 3. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
-4. Keep work sequential. Explain concepts in Spanish; keep code and project documentation in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
+4. Keep work sequential and communicate in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
 5. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
 
 ## History
@@ -63,3 +63,4 @@
 - 2026-11-30 - DES-03 Figma prompt prepared on `feature/DES-03-figma-design-brief`; real Figma work remains a separate task.
 - 2026-11-30 - Phase 3 dependency documentation updated to allow work in parallel with unresolved Phase 1 tasks; Phase 1 blockers and asset publication restrictions remain in force. Phase 3 implementation has not started.
 - 2026-11-30 - Added the permanent learning-first workflow to `AGENTS.md`; explanations are in Spanish, while code and project documentation remain in English. Phase 3 implementation has not started.
+- 2026-11-30 - Corrected the learning-first workflow to require English for communication, explanations, teaching, and all project deliverables. Phase 3 implementation has not started.
