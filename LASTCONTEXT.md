@@ -1,60 +1,59 @@
 # LASTCONTEXT - Last Session Summary
 
 > Read with AGENTS.md and PENDING.md at the start of every session.
-> Update before every task commit; earlier states remain in Git history.
+> Update before each task commit; earlier detail remains in Git history.
 
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/DAT-05-image-optimization`, created from synchronized `develop` at `6128c4e92d1618f85f083504189d7049f38f9d0a`.
-- Phase: 1 - Research & Data. One task and feature branch at a time; no additional worktrees.
-- DAT-01, DAT-02 metadata/tooling, DAT-04 JSON preparation, and DAT-03 aggregate observation PRs are merged manually by the user.
-- DAT-05 local optimization is implemented; code-only review remains pending. All derivatives remain local and ignored while permissions are unconfirmed.
+- Branch: `feature/DES-01-brand-palette`, from synchronized `develop` at `7a9924c1c4a83f4938a551704d1293556c563e62`.
+- Phase: 1 - Research & Data; one task and feature branch at a time, no extra worktrees.
+- DAT-01, DAT-02 metadata/tooling, DAT-04 seed preparation, DAT-03 aggregate observation, and DAT-05 tooling have been merged manually by the user.
+- DES-01 extraction and proposed palette are prepared locally. Official brand/design approval and Phase 2 token export are not complete.
 
 ## Work completed
 
-### DAT-03 synchronization and safe local cleanup
+### DAT-05 synchronization and safe cleanup
 
-- GitHub confirmed user merge of PR #7 into `DarkoVS/wiel-challenge-web:develop` as `6128c4e`, including DAT-03 commit `88998ad`.
-- Fetched origin, switched to develop, and fast-forwarded it to origin/develop. No PR was merged by the agent and no merge commit was created locally.
-- Verified ancestry and used non-force deletion for the merged local DAT-03 feature branch. Remote branches were not deleted/pushed without approval.
-- Rechecked the six local DAT-02/earlier logo assets and recorded hashes for all 36 original photo/logo files before processing. Earlier backups remain intact.
-- Created only `feature/DAT-05-image-optimization` from updated develop.
+- GitHub confirmed the user's PR #8 merge into `DarkoVS/wiel-challenge-web:develop` as `7a9924c`, including DAT-05 commit `43efecf`.
+- Fetched origin, switched to develop, fast-forwarded to origin/develop, verified ancestry, and non-force deleted the merged local DAT-05 branch. No PR was merged by the agent.
+- All 36 original images and 144 local derivatives retained their hashes. Generated variants, detailed derivative manifest, installed dependencies, and unapproved original sources remain local and ignored.
+- Created only `feature/DES-01-brand-palette` from updated develop. Remote branches were not deleted/pushed without approval, and all earlier backups were retained.
 
-### DAT-05 local image optimization
+### DES-01 evidence and proposed palette
 
-- Added a private `scraping/package.json` and lockfile pinning sharp 0.35.6. Installed dependencies locally with lifecycle scripts disabled; npm audit reported zero known vulnerabilities at installation.
-- Added `scraping/optimize-images.mjs`, four in-memory functional tests, and `scraping/IMAGE-OPTIMIZATION.md`. New dependencies are confined to scraping tools, not the future application/backend.
-- Added Git exclusions for `scraping/node_modules/` and `scraping/output/optimized/`. No new image bytes or detailed private derivative manifest are included in the task commit.
-- Read 30 existing Fudo photos and four local audited Instagram photos; logos are deliberately outside this task. No downloads, public asset copies, uploads, or database changes.
-- Produced 144 WebP/AVIF variants using capped widths 320/640/1280 with no upscaling, preserved aspect ratio, applied EXIF orientation, and stripped source metadata.
-- Output generation preserves existing matching variants and stops on differing ones; no files are deleted. A successful run refreshes only its generated manifest.
-- The ignored manifest records sizes, dimensions, hashes, and publicationAllowed=false. Eleven variants are not smaller than their original; the manifest flags them instead of claiming all conversions save bytes.
-- Verified all 144 real outputs by full decoding, metadata/dimension/ratio/hash checks, and Git exclusion checks. All 36 originals retained exact byte fingerprints.
-- Sources total 2,572,074 bytes; the 34 selected 320px candidates total 539,040 WebP bytes or 311,152 AVIF bytes. These compare smaller display sizes to originals, not equal-resolution visual quality.
-- Four functional tests and both JavaScript syntax checks passed. Final ten-file scope, official-registry lockfile sources/integrity, original/backup preservation, credential-pattern, and whitespace checks passed before committing. No lint/type-check toolchain or CI is configured. Visual acceptance and application delivery integration have not been performed.
+- Read the relevant requirements and used the existing pinned sharp dependency; no new package/dependency or application code was added.
+- Saved selected public-menu appearance metadata in `design/brand/fudo-style-evidence.json`: configured grey palette, matching public stylesheet selector/hex colors, source URLs/hash, observed date, and typography. No full account response or credentials are persisted.
+- The configured grey selector supplies charcoal/white/pale neutrals. The template's root default orange is not treated as the configured brand color.
+- Added `scraping/extract-palette.mjs`, four functional/numeric tests, and package scripts. It samples six local originals: both logos and four Instagram photos. No raster copies, public assets, CSS, or production design tokens are generated.
+- Generated `design/brand/palette.json` with representative bucket colors, source fingerprints/dimensions, source-specific evidence, proposed semantic roles, and contrast checks. Pixel sampling is oriented sRGB RGBA, maximum 128px, nearest-neighbor, with transparent pixels excluded and 16-level RGB buckets represented by mean values.
+- Proposed primary green `#83c555` and near-black `#0c090c` come from the 450x441 Fudo logo, not an invented official specification. The 150x150 Instagram logo is retained as supporting evidence. Warm decorative accent `#aa7349` comes from the beer photo; photo post URLs and image permissions remain pending.
+- Proposed text-pair ratios are 9.51, 18.37, 13.57, and 8.61 (display rounded); all pass the unrounded 4.5:1 numeric threshold. This is not a claim of whole-application accessibility or official design acceptance.
+- Added `design/brand/README.md` describing exact sources, role assignments, commands, contrast assumptions, and approval limitations.
+- Four numeric/functional tests and both JavaScript syntax checks passed. Final byte-identical reproducibility, evidence/nine-file scope, original/derivative/backup integrity, credential-pattern, and whitespace checks passed before the one local task commit. No project lint/type-check toolchain or CI exists yet.
 
-## Blockers and remaining work
+## Remaining requirements and blockers
 
-- DAT-02/DAT-05: exact Instagram post URLs and evidence of photo/logo publication/adaptation rights remain pending. Original Instagram/logo files and all generated variants stay local and ignored; seed image paths remain null. Previously tracked Fudo originals are unchanged.
-- DAT-03: user-observed 4.5/5 and 3,165 reviews, dated 2026-11-30, are preserved with manual-user provenance. Individual reviews, attribution details, and reuse permissions remain pending.
-- DAT-04/API-06: database schema, Python importer/backend, and real Postgres seed checks await Phase 3. No database has been seeded.
-- DES-01 and LOGO tasks remain pending. Do not begin them while this task awaits review.
-- Figma link, confirmed checkout WhatsApp number, confirmed demo admin credentials, and required CI branch checks remain pending for their respective tasks.
-- Python and Docker are not installed locally; the Python/FastAPI/Postgres plan is unchanged. No deployment is authorized.
+- DAT-02/DAT-05: four exact Instagram post URLs and evidence of photo/logo redistribution/adaptation rights. Do not commit/upload those original or derived image bytes; seed image paths remain null.
+- DAT-03: user-observed rating 4.5/5 and 3,165 reviews, dated 2026-11-30, is recorded; individual reviews/attribution and reuse permissions remain pending.
+- DAT-04/API-06: database schema, Python importer/backend, and Postgres seed checks await Phase 3. No database has been seeded.
+- DES-01: proposed palette requires design/brand review before production use; Figma layouts and production token export remain Phase 2 tasks.
+- LOGO-01 and vector/polish/variant tasks remain pending. No maximum-resolution source or completed vector logo is claimed here.
+- Figma link, confirmed checkout WhatsApp number, confirmed demo admin credentials, and required CI branch checks remain pending. Python/Docker are not installed locally; the planned backend stack is unchanged.
 
 ## Next step
 
-1. Record DAT-05 as one local task commit after final checks. Ask for explicit approval before pushing or opening the code-only PR to `DarkoVS/wiel-challenge-web:develop`.
-2. The user reviews and merges manually. Never merge a PR automatically, publish unapproved image bytes, or deploy.
-3. Before command approval requests, briefly explain the action, whether it affects this computer or GitHub, any deletion/overwrite, and whether it is routine or needs extra caution.
-4. Continue in English, sequentially, one task/feature branch at a time. Keep all backups intact.
+1. Record DES-01 as one local task commit after final checks. Ask for explicit approval before pushing/opening its PR to `DarkoVS/wiel-challenge-web:develop`.
+2. The user reviews and merges all PRs manually. Never merge a PR, deploy, or publish image bytes with unconfirmed rights.
+3. Before command approval requests, briefly explain the action, whether it affects this computer or GitHub, any deletion/overwrite, and whether it is routine or requires caution.
+4. Continue in English, sequentially, one task/feature branch at a time. Keep all backups and local assets intact.
 
 ## History
 
 - 2026-11-29 - Initial setup and DAT-01 collection: five categories, 34 product/option records, 30 images.
 - 2026-11-30 - Setup PRs #1-#3 and DAT-01 PR #4 manually merged; earlier branches/worktrees cleaned up.
-- 2026-11-30 - DAT-02 commit `22ca1cb` / PR #5 merged as `d69cfe0`; image permissions remained pending.
-- 2026-11-30 - DAT-04 commit `35a41f3` / PR #6 merged as `4294c6d`; database loading remained pending.
-- 2026-11-30 - DAT-03 commit `88998ad` / PR #7 merged as `6128c4e`; individual reviews and reuse permissions remained pending.
-- 2026-11-30 - Develop synchronized, merged local DAT-03 branch removed, DAT-05 local optimization completed with 144 verified derivatives and 36 originals preserved.
+- 2026-11-30 - DAT-02 `22ca1cb` / PR #5 merged as `d69cfe0`; rights remained pending.
+- 2026-11-30 - DAT-04 `35a41f3` / PR #6 merged as `4294c6d`; DB loading remained pending.
+- 2026-11-30 - DAT-03 `88998ad` / PR #7 merged as `6128c4e`; individual reviews/reuse remained pending.
+- 2026-11-30 - DAT-05 `43efecf` / PR #8 merged as `7a9924c`; 144 derivatives remained local, all 36 originals preserved.
+- 2026-11-30 - DES-01 evidence-backed palette extraction/proposal completed locally for design review.

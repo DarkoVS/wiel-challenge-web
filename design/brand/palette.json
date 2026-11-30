@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "status": "proposed-for-design-review",
+  "officialBrandStandardConfirmed": false,
+  "extractionMethod": "Local oriented sRGB RGBA sampling, maximum 128px, nearest-neighbor, opaque alpha >=128; 16-level RGB buckets represented by mean channel values.",
+  "sources": [
+    {
+      "file": "design/logo/source/fudo-logo-original",
+      "kind": "fudo-logo",
+      "sourceUrl": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/images/6bd93c4c-2e28-4af4-8fba-86979e04b7be",
+      "sourcePostUrl": null,
+      "sourceSha256": "a32e333c72fb79ef7629947de1d154f96cf667263e0d563c90184c814de09890",
+      "originalWidth": 450,
+      "originalHeight": 441,
+      "sampleWidth": 128,
+      "sampleHeight": 125,
+      "colors": [
+        {
+          "hex": "#0c090c",
+          "pixelCount": 14025,
+          "fraction": 0.8765625
+        },
+        {
+          "hex": "#83c555",
+          "pixelCount": 816,
+          "fraction": 0.051
+        },
+        {
+          "hex": "#666366",
+          "pixelCount": 125,
+          "fraction": 0.0078125
+        },
+        {
+          "hex": "#364c27",
+          "pixelCount": 88,
+          "fraction": 0.0055
+        },
+        {
+          "hex": "#0b0912",
+          "pixelCount": 84,
+          "fraction": 0.00525
+        },
+        {
+          "hex": "#83c64f",
+          "pixelCount": 79,
+          "fraction": 0.0049375
+        },
+        {
+          "hex": "#7ec554",
+          "pixelCount": 74,
+          "fraction": 0.004625
+        },
+        {
+          "hex": "#151a13",
+          "pixelCount": 49,
+          "fraction": 0.0030625
+        },
+        {
+          "hex": "#7dbb58",
+          "pixelCount": 45,
+          "fraction": 0.0028125
+        },
+        {
+          "hex": "#84bc58",
+          "pixelCount": 45,
+          "fraction": 0.0028125
+        },
+        {
+          "hex": "#1a2816",
+          "pixelCount": 34,
+          "fraction": 0.002125
+        },
+        {
+          "hex": "#0a1308",
+          "pixelCount": 30,
+          "fraction": 0.001875
+        }
+      ],
+      "imagePublicationConfirmed": false
+    },
+    {
+      "file": "scraping/output/instagram/dj.jpg",
+      "kind": "atmosphere-photo",
+      "sourceUrl": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourceSha256": "35b6b26c51fd96f852c22485ee1c9be13a8e14ef639cde5449aa7af2bef47fa8",
+      "originalWidth": 1440,
+      "originalHeight": 1919,
+      "sampleWidth": 96,
+      "sampleHeight": 128,
+      "colors": [
+        {
+          "hex": "#070a0b",
+          "pixelCount": 1319,
+          "fraction": 0.10734049479166667
+        },
+        {
+          "hex": "#161617",
+          "pixelCount": 334,
+          "fraction": 0.027180989583333332
+        },
+        {
+          "hex": "#898588",
+          "pixelCount": 226,
+          "fraction": 0.018391927083333332
+        },
+        {
+          "hex": "#797578",
+          "pixelCount": 218,
+          "fraction": 0.017740885416666668
+        },
+        {
+          "hex": "#271916",
+          "pixelCount": 216,
+          "fraction": 0.017578125
+        },
+        {
+          "hex": "#989599",
+          "pixelCount": 209,
+          "fraction": 0.017008463541666668
+        },
+        {
+          "hex": "#090e11",
+          "pixelCount": 203,
+          "fraction": 0.016520182291666668
+        },
+        {
+          "hex": "#9999a5",
+          "pixelCount": 193,
+          "fraction": 0.015706380208333332
+        },
+        {
+          "hex": "#495636",
+          "pixelCount": 168,
+          "fraction": 0.013671875
+        },
+        {
+          "hex": "#888a96",
+          "pixelCount": 166,
+          "fraction": 0.013509114583333334
+        },
+        {
+          "hex": "#dbd4d6",
+          "pixelCount": 163,
+          "fraction": 0.013264973958333334
+        },
+        {
+          "hex": "#0c1217",
+          "pixelCount": 162,
+          "fraction": 0.01318359375
+        }
+      ],
+      "imagePublicationConfirmed": false
+    },
+    {
+      "file": "scraping/output/instagram/draft-beer.jpg",
+      "kind": "beer-photo",
+      "sourceUrl": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourceSha256": "2ca009e491c2c450ef5a8172d7243e8c48efc66bfa3c52169bbfa99ff7a9853d",
+      "originalWidth": 1440,
+      "originalHeight": 1920,
+      "sampleWidth": 96,
+      "sampleHeight": 128,
+      "colors": [
+        {
+          "hex": "#472b12",
+          "pixelCount": 1157,
+          "fraction": 0.09415690104166667
+        },
+        {
+          "hex": "#372615",
+          "pixelCount": 1077,
+          "fraction": 0.087646484375
+        },
+        {
+          "hex": "#281a0b",
+          "pixelCount": 666,
+          "fraction": 0.05419921875
+        },
+        {
+          "hex": "#0a0b0a",
+          "pixelCount": 522,
+          "fraction": 0.04248046875
+        },
+        {
+          "hex": "#3a230d",
+          "pixelCount": 509,
+          "fraction": 0.041422526041666664
+        },
+        {
+          "hex": "#292319",
+          "pixelCount": 479,
+          "fraction": 0.038981119791666664
+        },
+        {
+          "hex": "#46290e",
+          "pixelCount": 475,
+          "fraction": 0.038655598958333336
+        },
+        {
+          "hex": "#181815",
+          "pixelCount": 459,
+          "fraction": 0.037353515625
+        },
+        {
+          "hex": "#474738",
+          "pixelCount": 330,
+          "fraction": 0.02685546875
+        },
+        {
+          "hex": "#19130b",
+          "pixelCount": 321,
+          "fraction": 0.026123046875
+        },
+        {
+          "hex": "#383529",
+          "pixelCount": 316,
+          "fraction": 0.025716145833333332
+        },
+        {
+          "hex": "#473827",
+          "pixelCount": 264,
+          "fraction": 0.021484375
+        }
+      ],
+      "imagePublicationConfirmed": false
+    },
+    {
+      "file": "scraping/output/instagram/outside-group.jpg",
+      "kind": "atmosphere-photo",
+      "sourceUrl": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourceSha256": "9f82b2bfcbd4f35bc1c58002539fc0a49018b7f6a0c6dad83980e99f4c3ff289",
+      "originalWidth": 1440,
+      "originalHeight": 1919,
+      "sampleWidth": 96,
+      "sampleHeight": 128,
+      "colors": [
+        {
+          "hex": "#090b0c",
+          "pixelCount": 780,
+          "fraction": 0.0634765625
+        },
+        {
+          "hex": "#fbfbfa",
+          "pixelCount": 711,
+          "fraction": 0.057861328125
+        },
+        {
+          "hex": "#151718",
+          "pixelCount": 664,
+          "fraction": 0.054036458333333336
+        },
+        {
+          "hex": "#cac7c9",
+          "pixelCount": 290,
+          "fraction": 0.023600260416666668
+        },
+        {
+          "hex": "#d8d5d5",
+          "pixelCount": 274,
+          "fraction": 0.022298177083333332
+        },
+        {
+          "hex": "#272828",
+          "pixelCount": 269,
+          "fraction": 0.021891276041666668
+        },
+        {
+          "hex": "#494947",
+          "pixelCount": 257,
+          "fraction": 0.020914713541666668
+        },
+        {
+          "hex": "#0d1315",
+          "pixelCount": 244,
+          "fraction": 0.019856770833333332
+        },
+        {
+          "hex": "#848e92",
+          "pixelCount": 208,
+          "fraction": 0.016927083333333332
+        },
+        {
+          "hex": "#373838",
+          "pixelCount": 199,
+          "fraction": 0.016194661458333332
+        },
+        {
+          "hex": "#575856",
+          "pixelCount": 190,
+          "fraction": 0.015462239583333334
+        },
+        {
+          "hex": "#f6ede6",
+          "pixelCount": 177,
+          "fraction": 0.014404296875
+        }
+      ],
+      "imagePublicationConfirmed": false
+    },
+    {
+      "file": "scraping/output/instagram/terrace-2.jpg",
+      "kind": "atmosphere-photo",
+      "sourceUrl": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourceSha256": "23aa019f6c56066e0e3b5fe31fbd79b4a53c481482282aeb23200925598c6978",
+      "originalWidth": 1440,
+      "originalHeight": 1919,
+      "sampleWidth": 96,
+      "sampleHeight": 128,
+      "colors": [
+        {
+          "hex": "#151917",
+          "pixelCount": 754,
+          "fraction": 0.061360677083333336
+        },
+        {
+          "hex": "#fbfcfd",
+          "pixelCount": 750,
+          "fraction": 0.06103515625
+        },
+        {
+          "hex": "#080b0b",
+          "pixelCount": 524,
+          "fraction": 0.042643229166666664
+        },
+        {
+          "hex": "#262926",
+          "pixelCount": 499,
+          "fraction": 0.040608723958333336
+        },
+        {
+          "hex": "#383936",
+          "pixelCount": 410,
+          "fraction": 0.033365885416666664
+        },
+        {
+          "hex": "#494946",
+          "pixelCount": 395,
+          "fraction": 0.032145182291666664
+        },
+        {
+          "hex": "#2a3627",
+          "pixelCount": 365,
+          "fraction": 0.029703776041666668
+        },
+        {
+          "hex": "#3a4735",
+          "pixelCount": 303,
+          "fraction": 0.024658203125
+        },
+        {
+          "hex": "#1a251c",
+          "pixelCount": 299,
+          "fraction": 0.024332682291666668
+        },
+        {
+          "hex": "#0d1413",
+          "pixelCount": 289,
+          "fraction": 0.023518880208333332
+        },
+        {
+          "hex": "#45463a",
+          "pixelCount": 257,
+          "fraction": 0.020914713541666668
+        },
+        {
+          "hex": "#34372c",
+          "pixelCount": 237,
+          "fraction": 0.019287109375
+        }
+      ],
+      "imagePublicationConfirmed": false
+    },
+    {
+      "file": "design/logo/source/instagram-logo-150x150.jpg",
+      "kind": "instagram-logo",
+      "sourceUrl": "https://www.instagram.com/holandeserrantebar/",
+      "sourcePostUrl": null,
+      "sourceSha256": "90fead8a06d7b41c81769819fe279bdf6c84fbb0b3f5169b1696f3a27063e623",
+      "originalWidth": 150,
+      "originalHeight": 150,
+      "sampleWidth": 128,
+      "sampleHeight": 128,
+      "colors": [
+        {
+          "hex": "#0a0b0c",
+          "pixelCount": 13041,
+          "fraction": 0.79595947265625
+        },
+        {
+          "hex": "#7cba56",
+          "pixelCount": 892,
+          "fraction": 0.054443359375
+        },
+        {
+          "hex": "#0c0a11",
+          "pixelCount": 354,
+          "fraction": 0.0216064453125
+        },
+        {
+          "hex": "#061404",
+          "pixelCount": 287,
+          "fraction": 0.01751708984375
+        },
+        {
+          "hex": "#87b968",
+          "pixelCount": 278,
+          "fraction": 0.0169677734375
+        },
+        {
+          "hex": "#81ba5b",
+          "pixelCount": 203,
+          "fraction": 0.01239013671875
+        },
+        {
+          "hex": "#131415",
+          "pixelCount": 76,
+          "fraction": 0.004638671875
+        },
+        {
+          "hex": "#78b84d",
+          "pixelCount": 72,
+          "fraction": 0.00439453125
+        },
+        {
+          "hex": "#132a05",
+          "pixelCount": 67,
+          "fraction": 0.00408935546875
+        },
+        {
+          "hex": "#84ac6a",
+          "pixelCount": 56,
+          "fraction": 0.00341796875
+        },
+        {
+          "hex": "#8ac267",
+          "pixelCount": 55,
+          "fraction": 0.00335693359375
+        },
+        {
+          "hex": "#120c15",
+          "pixelCount": 46,
+          "fraction": 0.0028076171875
+        }
+      ],
+      "imagePublicationConfirmed": false
+    }
+  ],
+  "websiteEvidenceFile": "fudo-style-evidence.json",
+  "colors": {
+    "brand": {
+      "hex": "#83c555",
+      "evidence": {
+        "sourceFile": "design/logo/source/fudo-logo-original",
+        "bucket": {
+          "hex": "#83c555",
+          "pixelCount": 816,
+          "fraction": 0.051
+        }
+      }
+    },
+    "onBrand": {
+      "hex": "#0c090c",
+      "evidence": {
+        "sourceFile": "design/logo/source/fudo-logo-original",
+        "bucket": {
+          "hex": "#0c090c",
+          "pixelCount": 14025,
+          "fraction": 0.8765625
+        }
+      }
+    },
+    "background": {
+      "hex": "#0c090c",
+      "evidence": {
+        "sourceFile": "design/logo/source/fudo-logo-original",
+        "bucket": {
+          "hex": "#0c090c",
+          "pixelCount": 14025,
+          "fraction": 0.8765625
+        }
+      }
+    },
+    "surface": {
+      "hex": "#2f2e2c",
+      "evidence": {
+        "source": "configured Fudo theme CSS",
+        "selector": "[data-appearance-color-palette=grey]",
+        "variable": "--color-primary"
+      }
+    },
+    "onSurface": {
+      "hex": "#ffffff",
+      "evidence": {
+        "source": "configured Fudo theme CSS",
+        "selector": "[data-appearance-color-palette=grey]",
+        "variable": "--color-primary--contrast"
+      }
+    },
+    "text": {
+      "hex": "#f4f7f5",
+      "evidence": {
+        "source": "configured Fudo theme CSS",
+        "selector": "[data-appearance-color-palette=grey]",
+        "variable": "--color-background"
+      }
+    },
+    "lightBackground": {
+      "hex": "#f4f7f5",
+      "evidence": {
+        "source": "configured Fudo theme CSS",
+        "selector": "[data-appearance-color-palette=grey]",
+        "variable": "--color-background"
+      }
+    },
+    "onLight": {
+      "hex": "#474747",
+      "evidence": {
+        "source": "configured Fudo theme CSS",
+        "selector": "[data-appearance-color-palette=grey]",
+        "variable": "--color-text"
+      }
+    },
+    "atmosphereAccent": {
+      "hex": "#aa7349",
+      "evidence": {
+        "sourceFile": "scraping/output/instagram/draft-beer.jpg",
+        "bucket": {
+          "hex": "#aa7349",
+          "pixelCount": 127,
+          "fraction": 0.010335286458333334
+        }
+      },
+      "usage": "Decorative only; no text contrast claim."
+    }
+  },
+  "contrastChecks": [
+    {
+      "foreground": "onBrand",
+      "background": "brand",
+      "ratio": 9.511868706382154,
+      "minimum": 4.5,
+      "passes": true
+    },
+    {
+      "foreground": "text",
+      "background": "background",
+      "ratio": 18.36711442087976,
+      "minimum": 4.5,
+      "passes": true
+    },
+    {
+      "foreground": "onSurface",
+      "background": "surface",
+      "ratio": 13.565581433782702,
+      "minimum": 4.5,
+      "passes": true
+    },
+    {
+      "foreground": "onLight",
+      "background": "lightBackground",
+      "ratio": 8.61403258278192,
+      "minimum": 4.5,
+      "passes": true
+    }
+  ],
+  "limitations": [
+    "Representative bucket colors are sampled estimates, not a claim about official brand specifications.",
+    "Semantic roles are a proposal for Phase 2 review, not exported production design tokens.",
+    "Contrast checks apply only to the four listed normal-text pairs, not overall application accessibility.",
+    "The warm photo accent is decorative; exact Instagram post URLs and image usage rights remain pending.",
+    "No images, sampled raster copies, CSS, or public site assets are produced or published by this tool."
+  ]
+}
