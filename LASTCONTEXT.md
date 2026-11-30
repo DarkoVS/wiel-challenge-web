@@ -6,51 +6,55 @@
 ## Current state
 
 - Date: 2026-11-30.
-- Branch: `feature/DAT-03-google-observation`, created from synchronized `develop` at `4294c6d04c39274cd33bff3414711a5d1fa6b039`.
-- Phase: 1 - Research & Data. One task and feature branch at a time; no extra worktrees.
-- DAT-01 and the DAT-02 metadata/tooling are merged. DAT-02 image publication/adaptation rights and exact post URLs remain pending.
-- DAT-04 seed JSON preparation PR #6 is merged; database loading still awaits Phase 3/API-06.
-- DAT-03 aggregate rating/count are recorded from the user's manual observation. Individual reviews and reuse permissions remain pending; full DAT-03 is not complete.
+- Branch: `feature/DAT-05-image-optimization`, created from synchronized `develop` at `6128c4e92d1618f85f083504189d7049f38f9d0a`.
+- Phase: 1 - Research & Data. One task and feature branch at a time; no additional worktrees.
+- DAT-01, DAT-02 metadata/tooling, DAT-04 JSON preparation, and DAT-03 aggregate observation PRs are merged manually by the user.
+- DAT-05 local optimization is implemented; code-only review remains pending. All derivatives remain local and ignored while permissions are unconfirmed.
 
 ## Work completed
 
-### DAT-04 synchronization and local branch cleanup
+### DAT-03 synchronization and safe local cleanup
 
-- GitHub confirmed the user's manual merge of PR #6 into `DarkoVS/wiel-challenge-web:develop` as `4294c6d`, including task commit `35a41f3`.
-- Fetched origin, switched to develop, and fast-forwarded to origin/develop without creating a merge commit or merging a PR.
-- Verified ancestry and deleted the merged local DAT-04 branch with non-force deletion. Remote feature branches were not deleted/pushed without approval.
-- Rechecked fingerprints for all six local image files. They remain unchanged and ignored by Git. All earlier backup folders were preserved.
-- Created only `feature/DAT-03-google-observation` from the updated develop branch; no new worktree.
+- GitHub confirmed user merge of PR #7 into `DarkoVS/wiel-challenge-web:develop` as `6128c4e`, including DAT-03 commit `88998ad`.
+- Fetched origin, switched to develop, and fast-forwarded it to origin/develop. No PR was merged by the agent and no merge commit was created locally.
+- Verified ancestry and used non-force deletion for the merged local DAT-03 feature branch. Remote branches were not deleted/pushed without approval.
+- Rechecked the six local DAT-02/earlier logo assets and recorded hashes for all 36 original photo/logo files before processing. Earlier backups remain intact.
+- Created only `feature/DAT-05-image-optimization` from updated develop.
 
-### DAT-03 user-observed Google aggregate data
+### DAT-05 local image optimization
 
-- The user supplied the business name, Maps URL, rating 4.5/5, review count 3,165, observation date 2026-11-30, and source method: manually observed on Google Maps by the user.
-- Saved these exact facts in `scraping/output/google-business.json`, retaining manual-user provenance and `independentlyVerifiedByAgent: false`.
-- Updated the README Maps reference and added `scraping/GOOGLE-DATA.md` explaining the evidence and remaining review/permission blockers.
-- Integrated the aggregate values into `menu-seed.json`. Individual review entries remain empty, with collection and reuse permission explicitly pending. Empty entries do not mean the business has zero reviews.
-- Added validation for rating/count types and ranges, real calendar dates, source URL/provenance, and unsupported review text/permission claims. The CLI reads local files only; no Google requests, database access, or image publication.
-- The pure converter still returns unverified/null aggregate values if no observation is supplied. Existing category/product prices, option choices, and image gates remain unchanged.
-- Found and fixed text-fingerprint portability across Windows/Linux line endings. Hashing normalizes CRLF to LF only in memory and labels the fingerprint encoding as `utf8-lf`; original data files are not rewritten.
-- Validation: 12 short functional tests passed, including unchanged menu data and cross-platform line endings; both JavaScript syntax checks passed. Final nine-file scope, source/asset/backup integrity, credential-pattern, and whitespace checks passed before committing. No lint/type-check toolchain or CI exists yet.
+- Added a private `scraping/package.json` and lockfile pinning sharp 0.35.6. Installed dependencies locally with lifecycle scripts disabled; npm audit reported zero known vulnerabilities at installation.
+- Added `scraping/optimize-images.mjs`, four in-memory functional tests, and `scraping/IMAGE-OPTIMIZATION.md`. New dependencies are confined to scraping tools, not the future application/backend.
+- Added Git exclusions for `scraping/node_modules/` and `scraping/output/optimized/`. No new image bytes or detailed private derivative manifest are included in the task commit.
+- Read 30 existing Fudo photos and four local audited Instagram photos; logos are deliberately outside this task. No downloads, public asset copies, uploads, or database changes.
+- Produced 144 WebP/AVIF variants using capped widths 320/640/1280 with no upscaling, preserved aspect ratio, applied EXIF orientation, and stripped source metadata.
+- Output generation preserves existing matching variants and stops on differing ones; no files are deleted. A successful run refreshes only its generated manifest.
+- The ignored manifest records sizes, dimensions, hashes, and publicationAllowed=false. Eleven variants are not smaller than their original; the manifest flags them instead of claiming all conversions save bytes.
+- Verified all 144 real outputs by full decoding, metadata/dimension/ratio/hash checks, and Git exclusion checks. All 36 originals retained exact byte fingerprints.
+- Sources total 2,572,074 bytes; the 34 selected 320px candidates total 539,040 WebP bytes or 311,152 AVIF bytes. These compare smaller display sizes to originals, not equal-resolution visual quality.
+- Four functional tests and both JavaScript syntax checks passed. Final ten-file scope, official-registry lockfile sources/integrity, original/backup preservation, credential-pattern, and whitespace checks passed before committing. No lint/type-check toolchain or CI is configured. Visual acceptance and application delivery integration have not been performed.
 
-## Blockers and missing inputs
+## Blockers and remaining work
 
-- DAT-02: four exact Instagram post URLs and evidence of photo/logo publication/adaptation rights. Originals remain local and ignored.
-- DAT-03: individual Google reviews, their source/attribution details, and reuse permission evidence. Do not invent review text/authors/dates or mark the task fully done.
-- DAT-04/API-06: Phase 3 database schema, Python backend/importer, and real Postgres import checks. No database has been seeded.
-- Required CI branch checks, Figma link, confirmed checkout WhatsApp number, and confirmed demo admin credentials remain pending for their respective tasks.
-- Python and Docker are not installed locally; the planned Python/FastAPI/Postgres backend is unchanged.
+- DAT-02/DAT-05: exact Instagram post URLs and evidence of photo/logo publication/adaptation rights remain pending. Original Instagram/logo files and all generated variants stay local and ignored; seed image paths remain null. Previously tracked Fudo originals are unchanged.
+- DAT-03: user-observed 4.5/5 and 3,165 reviews, dated 2026-11-30, are preserved with manual-user provenance. Individual reviews, attribution details, and reuse permissions remain pending.
+- DAT-04/API-06: database schema, Python importer/backend, and real Postgres seed checks await Phase 3. No database has been seeded.
+- DES-01 and LOGO tasks remain pending. Do not begin them while this task awaits review.
+- Figma link, confirmed checkout WhatsApp number, confirmed demo admin credentials, and required CI branch checks remain pending for their respective tasks.
+- Python and Docker are not installed locally; the Python/FastAPI/Postgres plan is unchanged. No deployment is authorized.
 
 ## Next step
 
-1. Review and record DAT-03 as one local task commit. Ask for explicit approval before pushing or opening its PR to `DarkoVS/wiel-challenge-web:develop`.
-2. The user performs all PR merges manually. Do not merge a PR, deploy, or publish images with unconfirmed rights.
-3. Keep work sequential and in English. Do not start another branch/task while DAT-03 review is pending.
+1. Record DAT-05 as one local task commit after final checks. Ask for explicit approval before pushing or opening the code-only PR to `DarkoVS/wiel-challenge-web:develop`.
+2. The user reviews and merges manually. Never merge a PR automatically, publish unapproved image bytes, or deploy.
+3. Before command approval requests, briefly explain the action, whether it affects this computer or GitHub, any deletion/overwrite, and whether it is routine or needs extra caution.
+4. Continue in English, sequentially, one task/feature branch at a time. Keep all backups intact.
 
 ## History
 
-- 2026-11-29 - Initial project setup and DAT-01 Fudo collection: five categories, 34 product/option records, 30 images.
-- 2026-11-30 - Repository setup PRs #1-#3 and DAT-01 PR #4 manually merged; earlier branches/worktrees cleaned up.
-- 2026-11-30 - DAT-02 audit committed as `22ca1cb`; PR #5 manually merged as `d69cfe0`. Metadata is public; local photos/logo rights remain unconfirmed.
-- 2026-11-30 - DAT-04 JSON preparation committed as `35a41f3`; PR #6 manually merged as `4294c6d`. All local image assets preserved.
-- 2026-11-30 - DAT-03 resumed with the user's dated Google aggregate observation; individual reviews and reuse permissions remain pending.
+- 2026-11-29 - Initial setup and DAT-01 collection: five categories, 34 product/option records, 30 images.
+- 2026-11-30 - Setup PRs #1-#3 and DAT-01 PR #4 manually merged; earlier branches/worktrees cleaned up.
+- 2026-11-30 - DAT-02 commit `22ca1cb` / PR #5 merged as `d69cfe0`; image permissions remained pending.
+- 2026-11-30 - DAT-04 commit `35a41f3` / PR #6 merged as `4294c6d`; database loading remained pending.
+- 2026-11-30 - DAT-03 commit `88998ad` / PR #7 merged as `6128c4e`; individual reviews and reuse permissions remained pending.
+- 2026-11-30 - Develop synchronized, merged local DAT-03 branch removed, DAT-05 local optimization completed with 144 verified derivatives and 36 originals preserved.

@@ -47,9 +47,9 @@ _Last updated: 2026-11-30_
 |---|---|---|---|---|
 | 1.1 | Scrape Fudo menu (names, categories, descriptions, prices, images) | DAT-01 | 🔴 | ✅ Done — 5 categories, 30 standalone items, 4 options, 30 images. Six tests passed. PR merged into develop. |
 | 1.2 | Collect logo + extra images from Instagram | DAT-02 | 🔴 | 🔄 Metadata/tooling PR #5 manually merged into develop; 4 photos + 150x150 logo verified locally. Full completion still blocked by missing exact post URLs and unconfirmed publication/adaptation rights. Images remain local and ignored. |
-| 1.3 | Get real Google rating, review count, and reviews | DAT-03 | 🔴 | 🔄 User manually observed 4.5/5 and 3,165 reviews on 2026-11-30; Maps URL and provenance stored in `scraping/output/google-business.json` and seed data. No independent agent verification claimed. Individual reviews and reuse permissions pending; full DAT-03 remains partial. |
+| 1.3 | Get real Google rating, review count, and reviews | DAT-03 | 🔴 | 🔄 Aggregate observation PR #7 manually merged: user observed 4.5/5 and 3,165 reviews on 2026-11-30. Maps URL/provenance stored in `scraping/output/google-business.json` and seed data; no independent agent verification claimed. Individual reviews and reuse permissions pending; full DAT-03 remains partial. |
 | 1.4 | Save as JSON (`scraping/output/`) for the DB seed | DAT-04 | 🔴 | 🔄 Seed preparation PR #6 manually merged: 5 categories, 34 product/option records, exact integer-centavo prices. DAT-03 adds dated user-observed Google aggregates; missing translations/review text remain explicit and images disabled. Actual database import/API-06 awaits Phase 3. See `scraping/SEED-DATA.md`. |
-| 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | ⏳ Pending |
+| 1.5 | Optimize images (WebP/AVIF) | DAT-05 | 🟡 | 🔄 Local implementation complete: 34 photos, 144 verified WebP/AVIF variants, 4 passing functional tests; 36 originals unchanged. Outputs ignored and publication disabled pending rights. Eleven non-smaller candidates flagged. Code-only PR pending; see `scraping/IMAGE-OPTIMIZATION.md`. |
 | 1.6 | Extract brand palette | DES-01 | 🔴 | ⏳ Pending |
 | 1.7 | Download logo images (Instagram, Fudo) at max resolution → `design/logo/source/` | LOGO-01 | 🔴 | ⏳ Pending |
 | 1.8 | Vectorize with image-to-SVG (`vtracer` / `potrace`) → `design/logo/traced/` | LOGO-02 | 🔴 | ⏳ Pending |

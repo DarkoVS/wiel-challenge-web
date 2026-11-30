@@ -6,5 +6,9 @@
 !/design/logo/source/README.md
 !/design/logo/source/manifest.json
 
+# DAT-05 derivatives stay local while source usage rights are unconfirmed.
+/scraping/output/optimized/
+/scraping/node_modules/
+
 # Personal study records must not enter the public repository.
 LEARNING_LOG.md
