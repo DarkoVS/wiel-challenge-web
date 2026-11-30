@@ -1,105 +1,92 @@
+
 # LASTCONTEXT — Last Session Summary
 
-> Read with [`AGENTS.md`](./AGENTS.md) and [`PENDING.md`](./PENDING.md) at the start of every session.
-> **Overwrite this file before every task commit** with the latest state. Older entries can be kept short in the History section.
+> Read with AGENTS.md and PENDING.md at the start of every session.
+> Overwrite this file before every task commit.
 
 ## Current state
 
-- **Date:** 2026-11-30
-- **Branch:** `feature/DAT-01-scrape-fudo-menu`
-- **Phase:** 1 — Research & Data; Phase 0 missing inputs/CI requirements remain pending (see [`PENDING.md`](./PENDING.md)).
-
-- **REPO-01 complete:** Personal public fork configured. Both `main` and `develop` are present and tracked locally. Pull request merged into `develop`.
-- **REPO-05 partially complete:** Branch protection settings documented and merged into `develop`. Settings are user-reported, not independently verified. Required CI checks remain pending until Phase 3 task 3.5.
-- **Task 0.6 complete:** User confirmed `develop` is the default branch on the personal fork (not independently verified). REPO-02 documentation merged into `develop`.
-- **DAT-01:** Menu collection and local verification complete. Pull request open; conflict resolution and final review pending.
+- Date: 2026-11-30
+- Branch: `feature/DAT-02-collect-images`
+- Phase: 1 — Research & Data.
+- REPO-01: Complete.
+- REPO-05: Partially complete; required CI checks pending Phase 3.
+- Task 0.6: Complete; default branch confirmed by user.
+- DAT-01: Completed and merged into the personal fork's develop branch.
+- DAT-02: Local collection and verification complete. Full completion is blocked by missing post URLs and unconfirmed publication/adaptation rights; only metadata and audit tooling are eligible for the local commit.
 
 ## What was done in the last session
 
-### Task 0.8 — REPO-01
+### Repository cleanup
 
-- User confirmed the public fork `https://github.com/DarkoVS/wiel-challenge-web`.
-- Local configuration verified: `origin` points to the personal fork and `upstream` to `wielstudio/wiel-challenge-web`.
-- Local `main` and `develop` track their respective `origin` branches.
-- Documentation checks passed.
-- Pull request successfully merged into `develop`.
+- Synchronized local develop with origin/develop.
+- Removed merged feature branches locally and remotely.
+- Removed temporary Git worktrees.
+- Preserved all merged work in develop.
 
-### Task 0.5 — REPO-05
+### DAT-02 — Instagram asset collection
 
-- Documented branch protection settings reported by the user.
-- Pull requests are required for `main` and `develop`, bypassing is disallowed, and required approvals are disabled, according to the user.
-- Required passing CI checks remain pending Phase 3 task 3.5.
-- Documentation conflict resolved.
-- Pull request successfully merged into `develop`.
-- No application code or security settings changed by this documentation task.
-
-### Task 0.6 — REPO-02
-
-- User confirmed `develop` is the default branch on `DarkoVS/wiel-challenge-web`.
-- This configuration is user-reported, not independently verified.
-- Task 0.6 is recorded separately from repository creation and protection.
-- This does not imply that all REPO-02 Gitflow requirements are complete.
-- Local documentation scope and whitespace checks passed.
-- Documentation conflict resolved.
-- Pull request merged into `develop`.
-- No application code or security settings changed.
-
-### DAT-01 resumed — 2026-11-29
-
-- Node.js HTTPS returned HTTP 200 for the Fudo menu with certificate verification enabled. Git's Schannel transport still failed with `SEC_E_NO_CREDENTIALS`; no TLS/security configuration was changed.
-- Read the public application's scripts to identify its normal read-only account, category, and product endpoints. Public restaurant slug headers are used without authentication. The menu's robots.txt has no disallow restrictions.
-- Added `scraping/fudo-menu.mjs`, a dependency-free Node.js collector, and `scraping/fudo-menu.test.mjs`. Python is not installed, so Node is a documented collection-only tooling exception; the Python backend plan is unchanged.
-- Saved `scraping/output/fudo-menu.json` and 30 original images: 5 public categories, 30 standalone items, and 4 burger options. Original source fields and provenance are retained, with additional integer-centavo price fields for later calculations.
-- Preserved 13 missing descriptions and four option records whose category 47 is absent from the public category list. No missing content or translations were invented. Options retain their group-specific incremental prices.
-- Initial image collection stopped on `application/octet-stream`; added content-signature validation for Fudo's generic binary image responses, then reran successfully.
-- Verification: all 6 short offline tests passed, both Node syntax checks passed, and `git diff --check` passed.
-- No lint/type-check toolchain or CI is configured yet. No browser rendering, database import, or image optimization was performed.
-- Task commit pushed to the personal fork.
-- Pull request opened; documentation conflict resolution and final review pending.
-- Do not merge or begin another task without explicit user authorization.
-
-### Earlier setup context
-
-- Cloned `wielstudio/wiel-challenge-web` (it was empty).
-- Wrote `README.md`: stack, execution order, requirements with IDs (GEN, DES, DAT, HDR, HOME, FLT, MENU, CART, FTR, ADM, SOC, API, SEO, MCP, TEST, DEP), and phases.
-- Created the agent config: `AGENTS.md` (mandatory rules), `CLAUDE.md` (imports `AGENTS.md`), `PENDING.md`, `LASTCONTEXT.md`, and `docs/`.
-- Added to scope: product search (SRCH-*), promo pop-up on site entry (PROMO-*), functional testing (TEST-*), and repo/agent rules (REPO-*, AI-*).
-- Testing rule: short suites run locally; heavy suites run in parallel on GitHub Actions (public repository).
-- Made the initial commit on `main` and created `develop` from `main`.
-- Added backend reliability: rate limiting (RATE-*), idempotency keys + outbox so there are no duplicate or lost orders (IDEM-*), a Postgres-backed worker (WRK-*), Docker + Compose (DOCK-*), and error handling in the console and the UI (ERR-*). See `docs/reliability.md`.
-- Added the logo pipeline (LOGO-*): download logos → image-to-SVG → AI polish → SVGO → variants.
-- Initially pushed `main` and `develop` to `wielstudio/wiel-challenge-web`, before configuring the personal fork.
+- Created `feature/DAT-02-collect-images` from develop.
+- Located the official Instagram profile in README.md.
+- Manually collected four photographs using browser developer tools.
+- Saved photographs in `scraping/output/instagram/`:
+  - `dj.jpg`
+  - `draft-beer.jpg`
+  - `outside-group.jpg`
+  - `terrace-2.jpg`
+- Saved the Instagram profile logo in:
+  `design/logo/source/instagram-logo-150x150.jpg`.
+- Documented asset provenance in
+  `scraping/output/instagram/README.md`.
+- Updated DAT-02 status in PENDING.md.
+- No application code was modified.
+- No image optimization or logo vectorization was performed.
+- Added `scraping/audit-instagram.mjs`, three short offline checks, and `scraping/output/instagram/manifest.json`. The manifest records dimensions, byte sizes, SHA-256 fingerprints, source precision, and unconfirmed rights; no source URLs or permissions were invented.
+- All four photos and the 150x150 logo decoded locally with Windows System.Drawing. The repeatable Node.js audit checks headers/dimensions/hashes only; it does not claim to decode pixels or verify permission.
+- Added `.gitignore` rules for the local Instagram images and logo source files. No new image bytes are eligible for this commit. Already tracked Fudo images from DAT-01 are not removed or republished.
+- Original working files were backed up and checked byte for byte in the sibling `PHASE-1-local-20261130/backup/` folder; earlier DAT-01 backups remain untouched.
+- No additional branches or worktrees were created. Work remains on the existing DAT-02 feature branch. An earlier research download, `design/logo/source/fudo-logo-original`, is local and ignored; it is outside this DAT-02 commit.
+- Validation: three DAT-02 tests, audit regeneration, JavaScript syntax checks, real-image decoding, and Git exclusion/whitespace checks. No lint/type-check configuration or CI exists yet; those checks are unavailable, not claimed as passed.
+- Full DAT-02 completion and public image use remain blocked by missing photo post URLs and unconfirmed publication/adaptation rights.
 
 ## Key decisions
 
-| Decision | Reason |
-|---|---|
-| Backend on **Render**, DB on **Neon** (not Cloudflare) | Cloudflare Python Workers don't support FastAPI + SQLAlchemy + Postgres drivers well. Render runs FastAPI as is. |
-| Uploaded media goes to Cloudinary / Supabase Storage | Render's free disk is wiped on every deploy. |
-| `llms.txt` (not `llm.txt`) | That's the name of the convention agents look for. |
-| Functional / numeric tests only, no visual tests | Saves time; covers what can break (totals, promos, auth, hours). |
-| Gitflow + one commit per task | Requested by the team. |
-| Deploy only at the end (Phase 9) | Requested by the team. |
+- Gitflow and one commit per task.
+- Frontend on Vercel, backend on Render, database on Neon.
+- Python + FastAPI backend; dependency-free Node.js handles DAT-01 collection and DAT-02 auditing because Python is not installed locally.
+- Uploaded media stored in Cloudinary or Supabase Storage.
+- Functional and numeric tests only.
+- Short test suites locally; heavy suites on GitHub Actions.
+- Deploy only when the project is complete (Phase 9).
+- Image optimization deferred to DAT-05.
+- Higher-resolution logo collection and vectorization deferred to LOGO tasks.
 
 ## Open questions / missing inputs
 
-- Google Maps / Business profile link of the bar (for the real rating and the map).
+- Google Maps / Business profile link.
 - Figma file link.
-- Bar WhatsApp number for checkout.
-- Confirm mock admin credentials. Demo only; never use real credentials in the public repository.
+- Confirm WhatsApp number for checkout.
+- Confirm demo admin credentials.
+- Confirm rights to redistribute collected images publicly.
+- Individual Instagram post URLs remain unrecorded.
+- Required CI branch protection checks remain pending.
 
 ## Next step
 
-1. Complete DAT-01 conflict resolution.
-2. Review the collector, tests, dataset, and image assets before merging.
-3. Merge DAT-01 into the personal fork's `develop` branch only after explicit user approval.
-4. Synchronize local `develop` with the personal fork after the approved merge.
-5. Continue with the next pending project task according to `PENDING.md`, after user authorization.
+1. Finish one local metadata/tooling commit on `feature/DAT-02-collect-images`; keep all local photos/logo bytes out of Git.
+2. Present the exact commit and metadata-only PR scope. Obtain explicit user approval before pushing or opening a PR into `DarkoVS/wiel-challenge-web:develop`.
+3. The user merges manually on GitHub. Do not merge or deploy.
+4. Obtain the four exact Instagram post URLs and permission evidence before considering public image use or full DAT-02 completion.
+5. Work sequentially, one task and feature branch at a time. Do not start DAT-03 or create another worktree without need. Use English for communication, code, documentation, commits, and PRs.
 
 ## History
 
 - 2026-11-29 — Phase 0 setup.
-- 2026-11-29 — User confirmed `develop` as the default branch on the personal fork.
-- 2026-11-29 — DAT-01 menu collection and local verification completed.
-- 2026-11-30 — REPO-01, REPO-05, and REPO-02 documentation merged into the personal fork's `develop` branch.
-- 2026-11-30 — DAT-01 pull request opened; documentation conflict resolution started.
+- 2026-11-29 — DAT-01: Fudo collection completed.
+  Five categories, 30 standalone items, four burger options,
+  30 images and six passing offline tests.
+- 2026-11-30 — REPO-01, REPO-05 and REPO-02 documentation merged.
+- 2026-11-30 — DAT-01 PR merged into personal fork's develop.
+- 2026-11-30 — Merged branches and temporary worktrees cleaned up.
+- 2026-11-30 — DAT-02 Instagram assets collected locally.
+- 2026-11-30 — DAT-02 asset verification and metadata preparation completed; image publication remains blocked.
