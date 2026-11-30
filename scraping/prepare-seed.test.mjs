@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { buildSeedData } from './prepare-seed.mjs';
+import { buildGoogleObservation, buildSeedData } from './prepare-seed.mjs';
 
 const sourceUrl = new URL('./output/fudo-menu.json', import.meta.url);
 const original = JSON.parse(await readFile(sourceUrl, 'utf8'));
+const googleBytes = await readFile(new URL('./output/google-business.json', import.meta.url));
 function convert(change = () => {}) {
   const source = structuredClone(original);
   change(source);
@@ -75,6 +76,69 @@ test('rejects unrecognized source provenance and currency', () => {
 test('saved seed JSON is reproducible from its unchanged raw source', async () => {
   const bytes = await readFile(sourceUrl);
   const saved = JSON.parse(await readFile(new URL('./output/menu-seed.json', import.meta.url), 'utf8'));
-  assert.deepEqual(saved, buildSeedData(bytes));
-  assert.equal(saved.source.sha256, crypto.createHash('sha256').update(bytes).digest('hex'));
+  assert.deepEqual(saved, buildSeedData(bytes, googleBytes));
+  assert.equal(saved.source.sha256, crypto.createHash('sha256').update(bytes.toString('utf8').replaceAll('\r\n', '\n')).digest('hex'));
+  assert.equal(saved.source.sha256TextEncoding, 'utf8-lf');
+});
+
+test('imports the exact dated user observation without claiming independent verification', () => {
+  const aggregate = buildGoogleObservation(googleBytes);
+  assert.equal(aggregate.business, 'Holandés Errante Bar');
+  assert.equal(aggregate.rating, 4.5);
+  assert.equal(aggregate.ratingScale, 5);
+  assert.equal(aggregate.count, 3165);
+  assert.equal(aggregate.verificationStatus, 'user-observed');
+  assert.equal(aggregate.source.url, 'https://maps.app.goo.gl/c6UShGBzMUcmyoVEA');
+  assert.equal(aggregate.source.observedOn, '2026-11-30');
+  assert.equal(aggregate.source.observationMethod, 'manual-user-observation');
+  assert.equal(aggregate.source.independentlyVerifiedByAgent, false);
+  assert.equal(aggregate.source.sha256, crypto.createHash('sha256').update(googleBytes.toString('utf8').replaceAll('\r\n', '\n')).digest('hex'));
+  assert.equal(aggregate.source.sha256TextEncoding, 'utf8-lf');
+  assert.deepEqual(aggregate.items, []);
+  assert.equal(aggregate.individualReviewStatus, 'pending');
+  assert.equal(aggregate.reusePermissionStatus, 'pending');
+});
+
+test('rejects invalid ratings, review counts, dates, and unsupported provenance', () => {
+  const change = (edit) => {
+    const value = JSON.parse(googleBytes);
+    edit(value);
+    return () => buildGoogleObservation(Buffer.from(JSON.stringify(value)));
+  };
+  for (const invalid of [-1, 5.1, '4.5', null]) {
+    assert.throws(change((value) => { value.aggregateRating.value = invalid; }), /rating/);
+  }
+  for (const invalid of [-1, 1.5, '3,165', Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(change((value) => { value.aggregateRating.reviewCount = invalid; }), /review count/);
+  }
+  assert.throws(change((value) => { value.source.observedOn = '2026-02-30'; }), /provenance\/date/);
+  assert.throws(change((value) => { value.source.independentlyVerifiedByAgent = true; }), /provenance/);
+  assert.throws(change((value) => { value.source.url = 'http://example.com'; }), /source URL/);
+});
+
+test('rejects review text or permission claims unsupported by the supplied observation', () => {
+  const value = JSON.parse(googleBytes);
+  value.reviews.items.push({ text: 'Unverified review content' });
+  assert.throws(() => buildGoogleObservation(Buffer.from(JSON.stringify(value))), /must remain pending/);
+  value.reviews.items = [];
+  value.reviews.reusePermissionStatus = 'confirmed';
+  assert.throws(() => buildGoogleObservation(Buffer.from(JSON.stringify(value))), /must remain pending/);
+});
+
+test('adding Google observations changes no menu categories, prices, options, or image gates', async () => {
+  const bytes = await readFile(sourceUrl);
+  const before = buildSeedData(bytes);
+  const after = buildSeedData(bytes, googleBytes);
+  assert.deepEqual(after.categories, before.categories);
+  assert.deepEqual(after.products, before.products);
+  assert.deepEqual(after.source, before.source);
+  assert.deepEqual(after.reviews, buildGoogleObservation(googleBytes));
+});
+
+test('Windows and Linux line endings produce identical seed data and text fingerprints', async () => {
+  const menuLf = (await readFile(sourceUrl, 'utf8')).replaceAll('\r\n', '\n');
+  const googleLf = googleBytes.toString('utf8').replaceAll('\r\n', '\n');
+  const unix = buildSeedData(Buffer.from(menuLf), Buffer.from(googleLf));
+  const windows = buildSeedData(Buffer.from(menuLf.replaceAll('\n', '\r\n')), Buffer.from(googleLf.replaceAll('\n', '\r\n')));
+  assert.deepEqual(windows, unix);
 });

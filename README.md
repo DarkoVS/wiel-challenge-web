@@ -459,7 +459,7 @@ Details: [`docs/testing.md`](./docs/testing.md).
 |---|---|---|
 | Fudo online menu | https://menu.fu.do/holandeserrante | Menu, prices, descriptions, product images, logo (DAT-01) |
 | Instagram | https://www.instagram.com/holandeserrantebar/ | Extra images, logo, brand palette (DAT-02, DES-01) |
-| Google Maps / Business profile | _To be added_ | Real rating, review count, reviews (DAT-03), map location (HOME-06) |
+| Google Maps / Business profile | https://maps.app.goo.gl/c6UShGBzMUcmyoVEA | User-observed rating/count dated 2026-11-30 (DAT-03); individual reviews and reuse permissions pending. Map location (HOME-06). |
 | Figma file | _To be added_ | Design (DES-02) |
 
 > Scraping note: only collect publicly available data, respect each site's terms, and use the content solely for this challenge.

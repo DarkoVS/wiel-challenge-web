@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "business": "Holandés Errante Bar",
+  "source": {
+    "platform": "Google Maps",
+    "url": "https://maps.app.goo.gl/c6UShGBzMUcmyoVEA",
+    "observationMethod": "manual-user-observation",
+    "observedOn": "2026-11-30",
+    "independentlyVerifiedByAgent": false
+  },
+  "aggregateRating": {
+    "value": 4.5,
+    "scale": 5,
+    "reviewCount": 3165
+  },
+  "reviews": {
+    "collectionStatus": "pending",
+    "reusePermissionStatus": "pending",
+    "items": []
+  }
+}

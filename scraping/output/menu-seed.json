@@ -4,7 +4,8 @@
     "file": "fudo-menu.json",
     "url": "https://menu.fu.do/holandeserrante",
     "capturedAt": "2026-11-29T20:43:07.515Z",
-    "sha256": "7cdc6cc20132f55e63cb47704852d2a89fd51476ab272a4bb46c4309187ced86"
+    "sha256": "5e5a997854d87fe69464bfc30d08cd10a1d0fdd971b81012fb7eb7c6da7c5c25",
+    "sha256TextEncoding": "utf8-lf"
   },
   "restaurant": {
     "name": "Holandes Errante",
@@ -1253,9 +1254,23 @@
     }
   ],
   "reviews": {
-    "verificationStatus": "not-verified",
-    "rating": null,
-    "count": null,
+    "verificationStatus": "user-observed",
+    "business": "Holandés Errante Bar",
+    "rating": 4.5,
+    "ratingScale": 5,
+    "count": 3165,
+    "source": {
+      "platform": "Google Maps",
+      "url": "https://maps.app.goo.gl/c6UShGBzMUcmyoVEA",
+      "observationMethod": "manual-user-observation",
+      "observedOn": "2026-11-30",
+      "independentlyVerifiedByAgent": false,
+      "file": "google-business.json",
+      "sha256": "d41927d437a5cd3681b6fd772d74e26ca6db3bbc4102f5801b1b7d03beea57a9",
+      "sha256TextEncoding": "utf8-lf"
+    },
+    "individualReviewStatus": "pending",
+    "reusePermissionStatus": "pending",
     "items": []
   },
   "unresolvedCategorySourceIds": [
@@ -1267,6 +1282,6 @@
     "Option surcharges belong to the product group and must not be replaced by the referenced product base price.",
     "Availability is historical; stock values were not imported as live inventory.",
     "Image paths remain null pending usage-rights confirmation. Source image references are provenance only, never a rendering fallback.",
-    "DAT-03 Google rating/count/reviews remain unverified; null is not a zero rating or zero reviews."
+    "Google aggregate data is a dated manual observation by the user, not an independent agent verification or a live value. Individual reviews and reuse permissions remain pending."
   ]
 }
