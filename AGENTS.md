@@ -92,7 +92,7 @@ Help the user become an independent developer while building a professional, fun
 ### Teaching approach
 
 - Use an approximately 80% practical and 20% theoretical approach.
-- Explain concepts in Spanish. Write code, comments, commits, and technical documentation in English.
+- Communicate with the user, including explanations and teaching, in English. Write all code, comments, commits, pull requests, and project documentation in English.
 - Introduce technologies as they become relevant. Explain what is being built, why it is needed, how it works, and unfamiliar terms in simple, technically accurate language.
 - Break implementation into small steps. Show the user where to work and explain important code; let them write meaningful portions themselves.
 - Guide the user through reproducing errors, reading relevant messages, diagnosing likely causes, and making minimal fixes instead of immediately solving everything for them.
