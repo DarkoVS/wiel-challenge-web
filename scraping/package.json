@@ -9,7 +9,10 @@
   "scripts": {
     "optimize:images": "node optimize-images.mjs",
     "test:images": "node --test optimize-images.test.mjs",
-    "check:images": "node --check optimize-images.mjs && node --check optimize-images.test.mjs"
+    "check:images": "node --check optimize-images.mjs && node --check optimize-images.test.mjs",
+    "extract:palette": "node extract-palette.mjs",
+    "test:palette": "node --test extract-palette.test.mjs",
+    "check:palette": "node --check extract-palette.mjs && node --check extract-palette.test.mjs"
   },
   "dependencies": {
     "sharp": "0.35.6"

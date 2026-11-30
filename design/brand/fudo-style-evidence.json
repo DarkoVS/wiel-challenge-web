@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-11-30",
+  "menuUrl": "https://menu.fu.do/holandeserrante",
+  "accountUrl": "https://integrations.fu.do/fudo/account/?a=holandeserrante",
+  "stylesheetUrl": "https://menu.fu.do/styles-TJKI4AZE.css",
+  "stylesheetSha256": "8817e3461359826da08aea528307beec46c0d1423dfbe955fe44d718ddc5bd27",
+  "configuredPalette": "grey",
+  "selector": "[data-appearance-color-palette=grey]",
+  "colors": {
+    "--color-primary": "#2f2e2c",
+    "--color-primary--light": "#ffffff",
+    "--color-primary--contrast": "#ffffff",
+    "--color-icons": "#2f2e2c",
+    "--color-titles": "#262626",
+    "--color-text": "#474747",
+    "--color-background": "#f4f7f5",
+    "--color-containers": "#ffffff"
+  },
+  "typography": {
+    "fontFamily": "Barlow",
+    "titles": "Barlow"
+  },
+  "logoSourceUrl": "https://fudo-apps-storage.s3.sa-east-1.amazonaws.com/production/51748/images/6bd93c4c-2e28-4af4-8fba-86979e04b7be",
+  "limitations": [
+    "These are the configured menu theme CSS values, not a claim about every rendered component or the official brand specification.",
+    "The root default orange is not used as brand evidence because this account selects the grey theme."
+  ]
+}

@@ -57,3 +57,8 @@ DAT-05 provides local WebP/AVIF generation with multiple sizes. See
 [IMAGE-OPTIMIZATION.md](./IMAGE-OPTIMIZATION.md) for dependency installation,
 commands, verified results, and publication restrictions. Generated variants and
 installed tooling dependencies are ignored by Git; no image rights are implied.
+
+DES-01 reuses the installed sharp dependency to extract a traceable draft palette
+from local logos/photos and saved public-menu style metadata. See
+[the palette notes](../design/brand/README.md) for reproduction commands, proposed
+roles, numeric contrast checks, and the pending design/rights approvals.
