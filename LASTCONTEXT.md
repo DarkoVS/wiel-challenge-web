@@ -5,9 +5,9 @@
 ## Current state
 
 - Date: 2026-12-01.
-- Branch: `feature/GEN-01-GEN-02-frontend-foundation`, created for task 3.1 from `develop` by the user.
-- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is complete and under review in PR #19; task 3.2 has not started.
-- Current change: AI-01 documentation PR #18 was merged as `847cff8` and integrated from `develop`. Task 3.1 is committed on `feature/GEN-01-GEN-02-frontend-foundation` and pushed to the personal fork in PR #19, targeting `develop`. The original stash remains preserved as a backup.
+- Branch: `feature/API-01-API-02-backend-foundation`, created from clean, synchronized `develop` for task 3.2.
+- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is integrated into `develop`; task 3.2 implementation and verification are complete, approved for one commit, branch push, and PR creation; merge remains pending.
+- Current change: task 3.2 foundation implemented and locally verified with Python 3.12.10 and Docker Desktop. Installed dependencies in ignored `backend/.venv`, started healthy PostgreSQL on `127.0.0.1:5432` with a persistent named volume, and applied `0001_initial_schema`. All 14 application tables are empty. API is running at `http://127.0.0.1:8000`; User confirmed successful DBeaver connection, table inspection, and relationship diagrams. No seed data, commit, push, PR, or task 3.3 work.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -41,16 +41,35 @@
 - DAT-02/DAT-05: photo post URLs and usage-rights evidence remain pending. Original/unapproved derived image bytes stay local and ignored; seed image paths remain null.
 - DAT-03: user-observed 4.5/5 and 3,165 reviews (2026-11-30) recorded; individual reviews, attribution, and reuse permissions pending.
 - DAT-04/API-06: actual database importer/schema/Postgres checks await Phase 3. No database seeded.
-- Phase 2 needs design/palette approval and Figma layouts/tokens. Figma link, confirmed checkout WhatsApp, demo credentials, and required CI checks remain pending. Python/Docker are not installed locally; the planned backend is unchanged.
+- Phase 2 needs design/palette approval and Figma layouts/tokens. Figma link, confirmed checkout WhatsApp, demo credentials, and required CI checks remain pending. Python 3.12.10, WSL 2, Docker Desktop/Compose, and DBeaver are installed; task 3.2 runtime checks now pass.
+
+## Task 3.2 verification (2026-12-01)
+
+- Resumed the existing feature branch and preserved its uncommitted foundation work. No frontend or business-feature changes.
+- Installed the pinned backend requirements in `backend/.venv`; `pip check` found no broken requirements. Pip's optional latest-version check warned, but package installation succeeded.
+- Docker initially failed inside the sandbox with access denied. Retried with approved elevated access; Docker Engine responded and Compose downloaded/started `postgres:16-alpine`. Compose validation passed; database healthy and bound only to loopback.
+- Unified SQLAlchemy and Alembic on `app/core/config.py`, supporting optional `backend/.env` and `DATABASE_URL`; added the local backend `.env.example` and missing Alembic revision template. Full frontend/environment setup remains task 3.6.
+- Applied `alembic upgrade head`; `alembic current` reported `0001_initial_schema (head)` and `alembic check` found no model/schema changes. Python syntax compilation passed.
+- Actual HTTP requests to `/api/v1`, `/docs`, and `/openapi.json` returned 200 with expected content. The information endpoint itself does not query the database.
+- Separate read-only SQLAlchemy inspection verified all 14 application tables plus `alembic_version`, zero application rows, expected revision, matching foreign-key/check-constraint counts, and valid ORM relationships.
+- Database downgrade was not executed. Dedicated lint/type-check tooling, pytest suites, CI, rate limiting, problem+json middleware, readiness endpoints, and the full Compose stack remain their separate scheduled tasks. No full cloud suite was run or claimed.
+- Updated `backend/README.md` with technology relationships, reproducible commands, checks, DBeaver connection values, and table concepts. Personal learning notes remain ignored in `LEARNING_LOG.md`; DBeaver connection and table/relationship inspection are now user-confirmed.
+
+## Final task 3.2 review
+
+- Rechecked dependency compatibility, Python syntax, Compose configuration/health, migration head, and schema/model agreement successfully.
+- Read-only database inspection reconfirmed all 14 required application tables empty, the expected revision, primary keys, foreign keys, check constraints, and valid ORM relationships.
+- Rendered the Alembic revision template as valid Python. Started a fresh temporary API on port 8001 and verified `/api/v1`, `/docs`, and `/openapi.json` returned HTTP 200 with expected content; stopped that verification process afterward.
+- User confirmed successful DBeaver connection and inspection of tables and relationship diagrams. The learning checkpoint is complete.
+- Commit proposal: `feat(api): add backend and database foundation [API-01, API-02]`. PR targets `develop`. Review text is prepared locally outside the repository at `../task-3.2-pr.txt`.
+- No code defects found in this review. No seed rows, task 3.3 implementation, Git commit, push, PR creation, or merge performed. Dedicated backend lint/type-check tooling, pytest suites, CI, full Docker stack, and reliability features remain separate scheduled tasks; no passing results claimed for them.
 
 ## Next step
 
-1. Wait for the user to review and manually merge task 3.1 PR #19; do not merge it.
-2. After the user confirms the merge, synchronize local `develop` and verify the merged commit.
-3. Do not start another task until the user instructs us to continue.
-4. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
-5. Keep work sequential and communicate in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
-6. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
+1. User approved the prepared single task commit, branch push, and PR targeting `develop`. Execute that approved publication workflow; merge remains a separate approval step.
+2. Include only task 3.2 files and project context in one commit; exclude `.venv`, `.env`, bytecode, private learning records, and the local PR draft. Verify PR diff and report its link for review.
+3. Do not start task 3.3 until task 3.2 is finalized and merged. The next task will import the previously collected restaurant data; preserve existing provenance, missing-translation, and image-rights restrictions. Keep the user actively involved in database exploration.
+4. PostgreSQL remains running locally. Preserve its named volume. The temporary review API was stopped; no existing API process was changed.
 
 ## History
 
@@ -70,3 +89,10 @@
 - 2026-11-30 - Corrected the learning-first workflow to require English for communication, explanations, teaching, and all project deliverables. Phase 3 implementation has not started.
 - 2026-12-01 - Updated Section 6 on `feature/AI-01-learning-first-workflow` with the approved division of technical foundation work and user-led application development. PR #18 was merged manually as `847cff8`; the change is integrated into the task 3.1 feature branch. Task 3.2 has not started.
 - 2026-12-01 - Restored the completed task 3.1 frontend foundation and documentation on `feature/GEN-01-GEN-02-frontend-foundation` using `git stash apply`; retained the stash. Reran lint/build and `/es` plus `/en` HTTP checks successfully. Committed the task as `7c3ae51`, pushed the branch, and opened PR #19 targeting `develop`; the PR description is being completed before user review.
+- 2026-12-01 - Started task 3.2 on `feature/API-01-API-02-backend-foundation`. Prepared the FastAPI / SQLAlchemy / Alembic foundation and local Postgres Compose service. Runtime and database verification are pending Python and Docker installation; DBeaver is optional.
+
+- 2026-12-01 - Resumed task 3.2 after tool installation; local dependency, PostgreSQL, migration, schema, and HTTP checks passed. DBeaver learning checkpoint and Git approval pending; task 3.3 untouched.
+
+- 2026-12-01 - Task 3.2 final review passed; DBeaver checkpoint confirmed by user. Documentation and local commit/PR proposal prepared for approval. Task 3.3 remains pending until task 3.2 is finalized and merged.
+
+- 2026-12-01 - User explicitly approved the task 3.2 commit, feature-branch push, and PR to develop. Merge remains unapproved; task 3.3 must wait for finalization and merge.

@@ -490,27 +490,20 @@ npm run dev
 
 Open `http://localhost:3000`; it redirects to the default Spanish route `/es`. English is available at `/en`. Run `npm run lint` and `npm run build` from `frontend/` for the local frontend checks.
 
-### Full stack and backend (pending Phase 3)
+### Backend and database (task 3.2 foundation)
 
-The Docker, API, database, and backend commands below depend on the remaining Phase 3 setup tasks.
-
-```bash
-# Planned full-stack Docker command (pending Phase 3 setup)
-cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env.local
-docker compose up --build      # postgres + api + worker + frontend
-# Frontend http://localhost:3000 · API http://localhost:8000/docs
-```
-
-Planned backend commands (pending Phase 3 setup):
+The task 3.2 foundation runs a local PostgreSQL database in Docker and a FastAPI API from a Python virtual environment. The frontend is not yet connected. See [`backend/README.md`](./backend/README.md) for setup, API, and DBeaver instructions.
 
 ```bash
-# Backend
+# From the repository root
+docker compose up -d --wait postgres
 cd backend
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-alembic upgrade head
-python -m seed
-uvicorn app.main:app --reload   # http://localhost:8000/docs
+python -m venv .venv
+# Windows PowerShell (no activation required)
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+# API documentation: http://127.0.0.1:8000/docs
 ```
 
 ### Mock admin credentials (prefilled in the login form)
