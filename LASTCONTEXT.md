@@ -4,10 +4,10 @@
 
 ## Current state
 
-- Date: 2026-11-30.
-- Branch: `feature/AI-01-english-only-communication`, created from synchronized `develop` at PR #16 merge `0ebcf05`.
-- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. The user wants to implement task 3.1 interactively; do not begin until explicitly instructed.
-- Current change: correct the learning-first workflow in `AGENTS.md` to require English for all communication and deliverables; Phase 3 implementation has not started.
+- Date: 2026-12-01.
+- Branch: `feature/AI-01-learning-first-workflow`, created from local `develop` at `58468f4`.
+- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is separately preserved in the named Git stash `preserve task 3.1 frontend foundation`; do not drop it or start task 3.2.
+- Current change: user-approved AI-01 workflow documentation commit and PR targeting `develop`; the user will merge manually. Task 3.1 remains preserved in its named stash and must stay separate.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -28,6 +28,7 @@
 - All five LOGO-02 functional tests and both syntax checks passed. Current/trial output hashes, all 36 original fingerprints, ignored artifacts, official-registry dependency-lock integrity, ten-file tooling/documentation scope, and whitespace checks passed. No project lint/type-check toolchain or CI exists yet.
 - Added pinned SVGO 4.1.0 as a dev dependency, a fingerprint-checked local optimization pipeline, three functional/numeric tests, and `design/logo/POLISH.md`. The real trace shrank from 29,032 to 8,662 bytes and four to two paths. Silhouette intersection-over-union is 1.0 at 16px and 512px; manual inspection still shows trace artifacts at 512px.
 - Candidate SVG, manifest, and size previews are ignored in `design/logo/final/`. The proposed palette was not applied; no text or new geometry was invented. LOGO-03/04 remains partial pending visual cleanup/approval, palette/design review, maximum-resolution evidence, and usage rights.
+- Updated Section 6 of `AGENTS.md` to group framework configuration and infrastructure work under Codex, keep application UI and logic user-led, clarify the i18n/UI boundary, and avoid unnecessary micro-steps. Preserved security, testing, English-only, Gitflow, approval, and deployment requirements. `PENDING.md` records the updated permanent workflow.
 
 ## Remaining blockers
 
@@ -42,11 +43,12 @@
 
 ## Next step
 
-1. Review the AI-01 English-only correction, then ask the user before pushing or opening its PR.
-2. Do not start Phase 3 task 3.1 until the user explicitly asks to work interactively.
-3. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
-4. Keep work sequential and communicate in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
-5. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
+1. Wait for the user to merge the AI-01 documentation PR manually; do not merge it.
+2. After that merge, synchronize `develop`, restore the named task 3.1 stash only on `feature/GEN-01-GEN-02-frontend-foundation`, and finalize task 3.1 separately.
+3. Do not start task 3.2 until the user instructs us to continue.
+4. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
+5. Keep work sequential and communicate in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
+6. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
 
 ## History
 
@@ -64,3 +66,4 @@
 - 2026-11-30 - Phase 3 dependency documentation updated to allow work in parallel with unresolved Phase 1 tasks; Phase 1 blockers and asset publication restrictions remain in force. Phase 3 implementation has not started.
 - 2026-11-30 - Added the permanent learning-first workflow to `AGENTS.md`; explanations are in Spanish, while code and project documentation remain in English. Phase 3 implementation has not started.
 - 2026-11-30 - Corrected the learning-first workflow to require English for communication, explanations, teaching, and all project deliverables. Phase 3 implementation has not started.
+- 2026-12-01 - Updated Section 6 on `feature/AI-01-learning-first-workflow` with the approved division of technical foundation work and user-led application development. Task 3.1 remains separately stashed and uncommitted; task 3.2 has not started.
