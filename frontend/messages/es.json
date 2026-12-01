@@ -1,0 +1,15 @@
+{
+  "Home": {
+    "title": "Holandés Errante",
+    "welcome": "¡Bienvenidos a nuestro restaurante!"
+  },
+  "Header": {
+    "languageLabel": "Cambiar idioma",
+    "es": "Español",
+    "en": "English"
+  },
+  "Metadata": {
+    "title": "Holandés Errante | Bar y restaurante",
+    "description": "Descubre el menú de Holandés Errante."
+  }
+}
