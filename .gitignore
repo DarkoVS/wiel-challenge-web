@@ -16,3 +16,10 @@
 
 # Personal study records must not enter the public repository.
 LEARNING_LOG.md
+
+# Python backend local environment and generated files.
+/backend/.venv/
+/backend/__pycache__/
+/backend/**/__pycache__/
+/backend/.pytest_cache/
+/backend/.env
