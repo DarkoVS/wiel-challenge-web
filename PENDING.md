@@ -6,7 +6,7 @@
 **Legend:** 🔴 blocking / urgent · 🟡 next · 🟢 later · ⚪ backlog · ✅ done
 **Status:** ✅ Done · 🔄 In progress · ⏳ Pending · ⛔ Blocked
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-01_
 
 ---
 
@@ -17,7 +17,7 @@ _Last updated: 2026-11-30_
 | 0 | Project setup & agent config | ✅ | 🔄 In progress | — |
 | 1 | Research & Data (scraping) | 🔴 | 🔄 In progress | 0 |
 | 2 | Design (Figma) | 🔴 | ⏳ Pending | 1 |
-| 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | ⏳ Pending | 0 |
+| 3 | Foundations (frontend + backend skeleton, DB, tests, CI) | 🔴 | 🔄 In progress | 1 |
 | 4 | Landing (home) | 🔴 | ⏳ Pending | 2, 3 |
 | 5 | Menu, Search & Cart | 🔴 | ⏳ Pending | 3, 4 |
 | 6 | Admin, Content Editor & Social | 🔴 | ⏳ Pending | 3, 4 |
@@ -71,7 +71,7 @@ Phase 3 may proceed in parallel with unresolved Phase 1 tasks. Existing task-lev
 
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
-| 3.1 | Next.js app skeleton + Tailwind + i18n (EN/ES) | GEN-01, GEN-02 | 🔴 | ⏳ Pending |
+| 3.1 | Next.js app skeleton + Tailwind + i18n (EN/ES) | GEN-01, GEN-02 | 🔴 | ✅ Done — App Router, Tailwind, Spanish-default next-intl routing, localized homepage metadata and copy, accessible header language switcher. Lint/build pass; EN/ES keys match; `/es` and `/en` return localized pages. |
 | 3.2 | FastAPI skeleton + SQLAlchemy + Alembic + Postgres (local Docker) | API-01, API-02 | 🔴 | ⏳ Pending |
 | 3.3 | Seed script from scraped data | API-06 | 🔴 | ⏳ Pending |
 | 3.4 | Test setup: Vitest (frontend), pytest (backend) | TEST-01, TEST-02 | 🔴 | ⏳ Pending |

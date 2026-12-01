@@ -476,23 +476,34 @@ Details: [`docs/testing.md`](./docs/testing.md).
 | Tests | Functional/numeric only. Short suites run locally; heavy suites run on GitHub Actions in parallel | [`docs/testing.md`](./docs/testing.md) |
 | Deploy | Only at the end: Vercel (front) + Render (API) + Neon (DB) | [`docs/deployment.md`](./docs/deployment.md) |
 
-## 8. Local Development (to be completed in Phase 3)
+## 8. Local Development
+
+### Frontend (available)
+
+From the repository root, run:
 
 ```bash
-# Full stack with Docker (recommended)
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`; it redirects to the default Spanish route `/es`. English is available at `/en`. Run `npm run lint` and `npm run build` from `frontend/` for the local frontend checks.
+
+### Full stack and backend (pending Phase 3)
+
+The Docker, API, database, and backend commands below depend on the remaining Phase 3 setup tasks.
+
+```bash
+# Planned full-stack Docker command (pending Phase 3 setup)
 cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env.local
 docker compose up --build      # postgres + api + worker + frontend
 # Frontend http://localhost:3000 · API http://localhost:8000/docs
 ```
 
-Without Docker:
+Planned backend commands (pending Phase 3 setup):
 
 ```bash
-# Frontend
-cd frontend
-npm install
-npm run dev        # http://localhost:3000
-
 # Backend
 cd backend
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate

@@ -5,9 +5,9 @@
 ## Current state
 
 - Date: 2026-12-01.
-- Branch: `feature/AI-01-learning-first-workflow`, created from local `develop` at `58468f4`.
-- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is separately preserved in the named Git stash `preserve task 3.1 frontend foundation`; do not drop it or start task 3.2.
-- Current change: user-approved AI-01 workflow documentation commit and PR targeting `develop`; the user will merge manually. Task 3.1 remains preserved in its named stash and must stay separate.
+- Branch: `feature/GEN-01-GEN-02-frontend-foundation`, created for task 3.1 from `develop` by the user.
+- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is complete and under review in PR #19; task 3.2 has not started.
+- Current change: AI-01 documentation PR #18 was merged as `847cff8` and integrated from `develop`. Task 3.1 is committed on `feature/GEN-01-GEN-02-frontend-foundation` and pushed to the personal fork in PR #19, targeting `develop`. The original stash remains preserved as a backup.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -29,6 +29,8 @@
 - Added pinned SVGO 4.1.0 as a dev dependency, a fingerprint-checked local optimization pipeline, three functional/numeric tests, and `design/logo/POLISH.md`. The real trace shrank from 29,032 to 8,662 bytes and four to two paths. Silhouette intersection-over-union is 1.0 at 16px and 512px; manual inspection still shows trace artifacts at 512px.
 - Candidate SVG, manifest, and size previews are ignored in `design/logo/final/`. The proposed palette was not applied; no text or new geometry was invented. LOGO-03/04 remains partial pending visual cleanup/approval, palette/design review, maximum-resolution evidence, and usage rights.
 - Updated Section 6 of `AGENTS.md` to group framework configuration and infrastructure work under Codex, keep application UI and logic user-led, clarify the i18n/UI boundary, and avoid unnecessary micro-steps. Preserved security, testing, English-only, Gitflow, approval, and deployment requirements. `PENDING.md` records the updated permanent workflow.
+- Task 3.1: created the Next.js 16.4.6 frontend with Tailwind and next-intl 4.16.2. Locale routes are `/es` and `/en`, with Spanish default and automatic browser locale detection disabled. The root layout lives at `frontend/app/[locale]/layout.tsx`, which lets Next generate the `next/root-params` locale accessor. The request config loads `frontend/messages/{locale}.json`; the homepage and metadata use translated messages. `frontend/components/LanguageSwitcher.tsx` uses locale-aware navigation and preserves the current route. Root and frontend READMEs now describe the actual frontend setup.
+- Task 3.1 checks passed after stash restoration: `npm.cmd run lint`, `npm.cmd run build`, and HTTP checks confirming `/es` and `/en` return 200 with the expected localized text, title, locale markup, and language-switch links. EN/ES message-key parity (7 keys) was also verified. Commit `7c3ae51` is pushed and is under review in PR #19.
 
 ## Remaining blockers
 
@@ -43,9 +45,9 @@
 
 ## Next step
 
-1. Wait for the user to merge the AI-01 documentation PR manually; do not merge it.
-2. After that merge, synchronize `develop`, restore the named task 3.1 stash only on `feature/GEN-01-GEN-02-frontend-foundation`, and finalize task 3.1 separately.
-3. Do not start task 3.2 until the user instructs us to continue.
+1. Wait for the user to review and manually merge task 3.1 PR #19; do not merge it.
+2. After the user confirms the merge, synchronize local `develop` and verify the merged commit.
+3. Do not start another task until the user instructs us to continue.
 4. The user merges all PRs manually. Never merge automatically, deploy, or publish unapproved artwork.
 5. Keep work sequential and communicate in English. Prefer simple Git commands, avoid repeated reads/checks and large command scripts, and keep updates concise.
 6. Before command approval requests, explain the action, computer/GitHub effects, deletion/overwrite, and routine versus caution.
@@ -66,4 +68,5 @@
 - 2026-11-30 - Phase 3 dependency documentation updated to allow work in parallel with unresolved Phase 1 tasks; Phase 1 blockers and asset publication restrictions remain in force. Phase 3 implementation has not started.
 - 2026-11-30 - Added the permanent learning-first workflow to `AGENTS.md`; explanations are in Spanish, while code and project documentation remain in English. Phase 3 implementation has not started.
 - 2026-11-30 - Corrected the learning-first workflow to require English for communication, explanations, teaching, and all project deliverables. Phase 3 implementation has not started.
-- 2026-12-01 - Updated Section 6 on `feature/AI-01-learning-first-workflow` with the approved division of technical foundation work and user-led application development. Task 3.1 remains separately stashed and uncommitted; task 3.2 has not started.
+- 2026-12-01 - Updated Section 6 on `feature/AI-01-learning-first-workflow` with the approved division of technical foundation work and user-led application development. PR #18 was merged manually as `847cff8`; the change is integrated into the task 3.1 feature branch. Task 3.2 has not started.
+- 2026-12-01 - Restored the completed task 3.1 frontend foundation and documentation on `feature/GEN-01-GEN-02-frontend-foundation` using `git stash apply`; retained the stash. Reran lint/build and `/es` plus `/en` HTTP checks successfully. Committed the task as `7c3ae51`, pushed the branch, and opened PR #19 targeting `develop`; the PR description is being completed before user review.
