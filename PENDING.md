@@ -6,7 +6,7 @@
 **Legend:** 🔴 blocking / urgent · 🟡 next · 🟢 later · ⚪ backlog · ✅ done
 **Status:** ✅ Done · 🔄 In progress · ⏳ Pending · ⛔ Blocked
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-02_
 
 ---
 
@@ -72,7 +72,8 @@ Phase 3 may proceed in parallel with unresolved Phase 1 tasks. Existing task-lev
 | # | Task | Req. IDs | Priority | Status |
 |---|---|---|---|---|
 | 3.1 | Next.js app skeleton + Tailwind + i18n (EN/ES) | GEN-01, GEN-02 | 🔴 | ✅ Done — App Router, Tailwind, Spanish-default next-intl routing, localized homepage metadata and copy, accessible header language switcher. Lint/build pass; EN/ES keys match; `/es` and `/en` return localized pages. |
-| 3.2 | FastAPI skeleton + SQLAlchemy + Alembic + Postgres (local Docker) | API-01, API-02 | 🔴 | 🔄 Verified and approved for commit/push/PR on `feature/API-01-API-02-backend-foundation`: API-01/API-02 implementation and focused local checks passed; all 14 application tables empty, migration at head, schema matches models, PostgreSQL healthy, and fresh-process HTTP checks passed. User confirmed DBeaver connection, table inspection, and relationship diagrams. No seed data; commit/push/PR authorized by user, publication in progress; merge pending separate approval. |
+| 3.2 | FastAPI skeleton + SQLAlchemy + Alembic + Postgres (local Docker) | API-01, API-02 | 🔴 | ✅ Done - commit `5b48bb4`, PR #20 merged into `develop` as `a1ee211`. Backend foundation and DBeaver checkpoint verified; no seed data imported. |
+| 3.2a | Document the local backend restart sequence | API-01, API-02 | 🟡 | 🔄 Documentation prepared and read-only migration connection verified; one documentation commit/PR to develop, no automatic merge. |
 | 3.3 | Seed script from scraped data | API-06 | 🔴 | ⏳ Pending - start only after task 3.2 is finalized and merged. |
 | 3.4 | Test setup: Vitest (frontend), pytest (backend) | TEST-01, TEST-02 | 🔴 | ⏳ Pending |
 | 3.5 | CI on GitHub Actions: parallel jobs (lint, type check, tests, build), Postgres service, cache, `workflow_dispatch`, sharding ready | DEP-05, TEST-08, TEST-14 | 🔴 | ⏳ Pending |
