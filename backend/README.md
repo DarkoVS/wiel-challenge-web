@@ -34,6 +34,19 @@ Open `http://127.0.0.1:8000/docs` for interactive API documentation. The `GET /a
 
 Using the virtual environment's Python directly avoids PowerShell activation-policy issues. `app/core/config.py` supplies the database URL to both SQLAlchemy and Alembic. Defaults match Compose; optionally copy `.env.example` to `.env` inside `backend/` to override them. An existing `DATABASE_URL` environment variable takes precedence. Run backend commands from `backend/` so the optional `.env` file is found. Hosted database credentials belong only in ignored local configuration or the hosting platform's secret settings.
 
+## Restart after initial setup
+
+Start Docker Desktop and wait for its engine to be running. If `.venv` and the initial migration are already set up, run this shorter sequence from the repository root in PowerShell; there is no need to recreate the environment or reinstall unchanged dependencies:
+
+```powershell
+docker compose up -d --wait postgres
+cd backend
+.\.venv\Scripts\python.exe -m alembic current
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Before starting Uvicorn, check that Alembic reports `0001_initial_schema (head)`. This read-only command confirms that the backend's configured database is reachable and reports its applied migration; it does not create tables or insert data. If it fails or shows a different revision, resolve that before continuing using the setup and verification sections above. Keep the API terminal open, then visit `http://127.0.0.1:8000/docs`. A response from `/api/v1` alone does not verify the database connection.
+
 ## How the pieces connect
 
 - Docker Desktop uses WSL 2 to run the Linux PostgreSQL container. Compose describes its port, credentials, healthcheck, and persistent volume.

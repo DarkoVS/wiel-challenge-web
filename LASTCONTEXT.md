@@ -4,10 +4,10 @@
 
 ## Current state
 
-- Date: 2026-12-01.
-- Branch: `feature/API-01-API-02-backend-foundation`, created from clean, synchronized `develop` for task 3.2.
-- Phase: Phase 3 may proceed in parallel with unresolved Phase 1 tasks; retain all task-level blockers and asset publication restrictions. Task 3.1 is integrated into `develop`; task 3.2 implementation and verification are complete, approved for one commit, branch push, and PR creation; merge remains pending.
-- Current change: task 3.2 foundation implemented and locally verified with Python 3.12.10 and Docker Desktop. Installed dependencies in ignored `backend/.venv`, started healthy PostgreSQL on `127.0.0.1:5432` with a persistent named volume, and applied `0001_initial_schema`. All 14 application tables are empty. API is running at `http://127.0.0.1:8000`; User confirmed successful DBeaver connection, table inspection, and relationship diagrams. No seed data, commit, push, PR, or task 3.3 work.
+- Date: 2026-12-02.
+- Branch: `feature/API-01-API-02-local-restart-docs`, created from clean, synchronized `develop` at `a1ee211` for a small documentation follow-up.
+- Phase: Phase 3 foundations. Task 3.2 is merged as PR #20 (`5b48bb4` -> `a1ee211`); task 3.3 has not started. Existing data/asset blockers remain in force.
+- Current change: documentation-only restart instructions in `backend/README.md`, with required task/context updates. Reuse `.venv`, wait for PostgreSQL, verify the configured database with read-only `alembic current`, then run Uvicorn. No application, schema, dependency, or seed changes.
 - LOGO-01 source-audit PR #10 was manually merged. Maximum available resolution and usage rights remain unconfirmed.
 - LOGO-02 was manually merged as PR #11. LOGO-03/04 was manually merged as PR #12; local `develop` was fast-forwarded and its merged feature branch safely deleted. Ignored assets and backups were preserved.
 - User review found the provisional SVG's visual quality unacceptable. Keep it local, do not make variants from it, and do not treat it as approved artwork.
@@ -64,12 +64,17 @@
 - Commit proposal: `feat(api): add backend and database foundation [API-01, API-02]`. PR targets `develop`. Review text is prepared locally outside the repository at `../task-3.2-pr.txt`.
 - No code defects found in this review. No seed rows, task 3.3 implementation, Git commit, push, PR creation, or merge performed. Dedicated backend lint/type-check tooling, pytest suites, CI, full Docker stack, and reliability features remain separate scheduled tasks; no passing results claimed for them.
 
+## Documentation follow-up (2026-12-02)
+
+- Verified task 3.2 PR #20 merged by fetching origin and checking commit ancestry; fast-forwarded local `develop` and created a separate feature branch. No branch deletion or agent merge.
+- Added a short repeat-session startup sequence so developers do not repeat first-time environment/dependency installation. Clarifies the working directory, Docker Desktop prerequisite, expected migration output, keeping the API terminal open, and the difference between API availability and database connectivity.
+- Validation: the documented read-only Alembic command returned `0001_initial_schema (head)` against the local database. No migrations or data writes executed. Existing Compose/Uvicorn commands were already verified during task 3.2; no need to rerun application suites for this prose-only change. Diff/whitespace and three-file scope checks required before commit.
+- User authorized one commit and PR for a meaningful documentation improvement. No automatic merge and no task 3.3 work.
+
 ## Next step
 
-1. User approved the prepared single task commit, branch push, and PR targeting `develop`. Execute that approved publication workflow; merge remains a separate approval step.
-2. Include only task 3.2 files and project context in one commit; exclude `.venv`, `.env`, bytecode, private learning records, and the local PR draft. Verify PR diff and report its link for review.
-3. Do not start task 3.3 until task 3.2 is finalized and merged. The next task will import the previously collected restaurant data; preserve existing provenance, missing-translation, and image-rights restrictions. Keep the user actively involved in database exploration.
-4. PostgreSQL remains running locally. Preserve its named volume. The temporary review API was stopped; no existing API process was changed.
+1. Publish the single documentation commit and PR targeting `develop`; review the three-file diff (`backend/README.md`, `PENDING.md`, `LASTCONTEXT.md`). Leave the PR unmerged for user review.
+2. Task 3.3 remains a separate future session: import previously collected restaurant data and involve the user in DBeaver/SQL exploration. Do not start it as part of this documentation task.
 
 ## History
 
@@ -96,3 +101,5 @@
 - 2026-12-01 - Task 3.2 final review passed; DBeaver checkpoint confirmed by user. Documentation and local commit/PR proposal prepared for approval. Task 3.3 remains pending until task 3.2 is finalized and merged.
 
 - 2026-12-01 - User explicitly approved the task 3.2 commit, feature-branch push, and PR to develop. Merge remains unapproved; task 3.3 must wait for finalization and merge.
+
+- 2026-12-02 - Verified PR #20 merged and prepared a minimal backend restart documentation follow-up on a fresh feature branch. Read-only Alembic connectivity check passed; no application/schema changes or task 3.3 work.
